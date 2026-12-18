@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api } from './api';
 import { BountyBoard } from './components/BountyBoard';
 import { BountyDetail } from './components/BountyDetail';
-import { CreateBountyModal, type DemoTemplateId } from './components/CreateBountyModal';
+import { CreateBountyModal } from './components/CreateBountyModal';
 import { Header } from './components/Header';
 import { LedgerView } from './components/LedgerView';
 import { OnChainProofDrawer } from './components/OnChainProofDrawer';
@@ -43,7 +43,6 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [role, setRole] = useState<RoleId>('maintainer');
   const [createOpen, setCreateOpen] = useState(false);
-  const [createInitialTemplate, setCreateInitialTemplate] = useState<DemoTemplateId | null>(null);
   const [proofDrawerOpen, setProofDrawerOpen] = useState(false);
   const [passkey, setPasskey] = useState<ActiveBrowserPasskey | null>(null);
   const [partialError, setPartialError] = useState<string | null>(null);
@@ -182,28 +181,13 @@ export default function App() {
     refreshAll();
   }, [refreshAll]);
 
-  const handleOpenCreate = useCallback(() => {
-    setCreateInitialTemplate(null);
-    setCreateOpen(true);
-  }, []);
-
-  const existingTitles = useMemo(() => bounties.map((b) => b.title), [bounties]);
   const canSign = Boolean(health?.canSign);
 
-  const handleStartGuidedDemo = useCallback(() => {
+  const handleOpenCreate = useCallback(() => {
     if (!canSign) return;
     setRole('maintainer');
-    const lowerTitles = new Set(bounties.map((b) => b.title.trim().toLowerCase()));
-    const preferred: DemoTemplateId = !lowerTitles.has(
-      'add multi-token eurc escrow whitelist & decimal guards'
-    )
-      ? 'eurc'
-      : !lowerTitles.has('add cursor-paginated soroban rpc event indexer & stellarexpert links')
-        ? 'indexer'
-        : 'passkey';
-    setCreateInitialTemplate(preferred);
     setCreateOpen(true);
-  }, [bounties]);
+  }, [canSign]);
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[#04030A] text-[#F4F4F9]">
@@ -282,7 +266,6 @@ export default function App() {
               chainTimeSecs={health?.chainTimeSecs || Math.floor(Date.now() / 1000)}
               onSelect={(id) => navigate('bounties', id)}
               onOpenCreate={handleOpenCreate}
-              onStartGuidedDemo={handleStartGuidedDemo}
             />
           )}
         </main>
@@ -292,18 +275,14 @@ export default function App() {
         open={createOpen}
         role={role}
         canSign={canSign}
-        initialTemplateId={createInitialTemplate}
-        existingTitles={existingTitles}
         onClose={() => {
           setCreateOpen(false);
-          setCreateInitialTemplate(null);
         }}
         onRoleChange={setRole}
         passkey={passkey}
         txTracker={txTracker}
         onCreated={(created) => {
           setCreateOpen(false);
-          setCreateInitialTemplate(null);
           refreshAll();
           navigate('bounties', created.id);
         }}

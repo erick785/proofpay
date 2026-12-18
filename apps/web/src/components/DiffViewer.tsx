@@ -85,7 +85,7 @@ export const DiffViewer: React.FC<DiffViewerProps> = ({
               <span className="font-semibold text-rose-300">-{pr.deletions}</span>
             </span>
             <span className="rounded bg-white/[0.08] px-1.5 py-0.5 text-[10px] font-semibold text-slate-300 ring-1 ring-white/10">
-              {pr.source === 'github_live' ? 'LIVE GITHUB' : 'DEMO PRESET'}
+              LIVE GITHUB
             </span>
             <a
               href={pr.prUrl}

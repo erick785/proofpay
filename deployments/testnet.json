@@ -3,15 +3,15 @@
   "network": "testnet",
   "rpcUrl": "https://soroban-testnet.stellar.org",
   "networkPassphrase": "Test SDF Network ; September 2015",
-  "deployedAt": "2026-12-16T11:23:18.848Z",
-  "deployedLedger": 6279281,
-  "contractId": "CBIDSSPR2AWORSQ6V6EWWPMNWTTKFMGTCI222V2H5UK4TJFWYKCW4IAI",
-  "contractExplorerUrl": "https://stellar.expert/explorer/testnet/contract/CBIDSSPR2AWORSQ6V6EWWPMNWTTKFMGTCI222V2H5UK4TJFWYKCW4IAI",
+  "deployedAt": "2026-12-18T09:31:27.042Z",
+  "deployedLedger": 6312525,
+  "contractId": "CB3KEROZOX75BC3OW5TGPST26JTI7NGYR63KMUH6VNZO2UCDOJWLAACV",
+  "contractExplorerUrl": "https://stellar.expert/explorer/testnet/contract/CB3KEROZOX75BC3OW5TGPST26JTI7NGYR63KMUH6VNZO2UCDOJWLAACV",
   "wasmSha256": "d3ef63bf4b72b4c4163c21dc4c00f5add0a52ac547dfeff6593ad264e7d1c9af",
   "ttl": {
-    "checkedAtLedger": 6279310,
-    "instanceLiveUntilLedger": 6814310,
-    "wasmLiveUntilLedger": 6814310,
+    "checkedAtLedger": 6312527,
+    "instanceLiveUntilLedger": 6847526,
+    "wasmLiveUntilLedger": 6847526,
     "estimatedDaysRemaining": 31
   },
   "tokens": {
@@ -66,153 +66,54 @@
   },
   "verifiedTransactions": {
     "wasmUpload": {
-      "txHash": "b92582dc79ace7b8b71796c15588c1cf3bcd6da8d140d943cedda54da7024e12",
-      "ledger": 6279280,
+      "txHash": "8709720e7bb8c73e4445871f9f8387159a87d369fb9e0a5f1b19e04b9dd061b3",
+      "ledger": 6312524,
       "wasmHash": "d3ef63bf4b72b4c4163c21dc4c00f5add0a52ac547dfeff6593ad264e7d1c9af",
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/b92582dc79ace7b8b71796c15588c1cf3bcd6da8d140d943cedda54da7024e12"
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/8709720e7bb8c73e4445871f9f8387159a87d369fb9e0a5f1b19e04b9dd061b3"
     },
     "contractDeployAtomic": {
-      "txHash": "7b648c27a0fe588fb0371c6c24ac4bb1c6b7e3e09290cbae998fac3d97d6d5a9",
-      "ledger": 6279281,
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/7b648c27a0fe588fb0371c6c24ac4bb1c6b7e3e09290cbae998fac3d97d6d5a9"
+      "txHash": "1f1e46bfeb24001a45181b941f3f5fc31c6e150a6b949c48671b767825c797fe",
+      "ledger": 6312525,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/1f1e46bfeb24001a45181b941f3f5fc31c6e150a6b949c48671b767825c797fe"
     },
     "ttlExtend": {
-      "txHash": "8d5356f9453002f6e5c96eb966f2c47fd02f9badd139ec651d89f7944c3cc4b4",
-      "ledger": 6279310,
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/8d5356f9453002f6e5c96eb966f2c47fd02f9badd139ec651d89f7944c3cc4b4"
+      "txHash": "126b45fe455de69f04de664db3bf9b5e57823db75329b94bc1a1834709f0796a",
+      "ledger": 6312527,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/126b45fe455de69f04de664db3bf9b5e57823db75329b94bc1a1834709f0796a"
+    },
+    "bounty1Create": {
+      "bountyId": 1,
+      "issueUrl": "https://github.com/erick785/proofpay/issues/3",
+      "amount": "10 XLM",
+      "txHash": "0b0befa21d96989f1cde13fa9c287ee7088bf47c403b3c2baff1af1bad66b6a7",
+      "ledger": 6312561,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/0b0befa21d96989f1cde13fa9c287ee7088bf47c403b3c2baff1af1bad66b6a7"
+    },
+    "bounty1SubmitPr": {
+      "bountyId": 1,
+      "prUrl": "https://github.com/erick785/proofpay/pull/4",
+      "commitSha": "6e68c63d7eb32982dba462954dbb60f7f25641ec",
+      "txHash": "c37fc3b9013b0cbdf09fe8142db0554e22f4d82214087bbbc697c4599818a26d",
+      "ledger": 6312563,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/c37fc3b9013b0cbdf09fe8142db0554e22f4d82214087bbbc697c4599818a26d"
+    },
+    "bounty1LiveLlmVerdict": {
+      "bountyId": 1,
+      "engine": "LIVE LLM (deepseek-flash)",
+      "verdict": "PASSED",
+      "score": 100,
+      "reportSha256": "8f649082cf64980219ba1221fa31cddc97d58c04adf37f7db2314f46b175a9af",
+      "txHash": "48306133894ddf50e09a12bd94d7a793d46091c408a3e1d13316e0615d2c1b87",
+      "ledger": 6312565,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/48306133894ddf50e09a12bd94d7a793d46091c408a3e1d13316e0615d2c1b87"
+    },
+    "bounty1FinalizeRelease": {
+      "bountyId": 1,
+      "status": "Released",
+      "txHash": "b319e609a609ea98b0460ecade6e565ac4f6225ec1bddd5bae6400c3e5af7c8f",
+      "ledger": 6312572,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/b319e609a609ea98b0460ecade6e565ac4f6225ec1bddd5bae6400c3e5af7c8f"
     }
   },
-  "stellarRegistry": {
-    "rootRegistryContractId": "CAAXJETKPYAATU4HVVQUTE2FFBULNFGZNEOC3MS635U5K3GZLAY2HI4M",
-    "targetRegistryContractId": "CDBL7MNO7UI5OAAIC67UIWKQ4P3S6RVQSFCQXUHUW6TOFCXSYRPNHY4S",
-    "channel": "unverified",
-    "channelDisclosure": "Published on the public `unverified` Stellar Testnet Registry channel (permissionless namespace; not an official SDF audit endorsement).",
-    "packageName": "unverified/proofpay_escrow",
-    "contractAlias": "unverified/proofpay_escrow_v2",
-    "version": "0.2.0",
-    "verifiedContractId": "CBIDSSPR2AWORSQ6V6EWWPMNWTTKFMGTCI222V2H5UK4TJFWYKCW4IAI",
-    "verifiedWasmHash": "d3ef63bf4b72b4c4163c21dc4c00f5add0a52ac547dfeff6593ad264e7d1c9af",
-    "publishHashTx": {
-      "txHash": "1fc6e6617cb7c97a015a92a839028eab15cc0823fb7e93729ac36d84361ed3da",
-      "ledger": 6279312,
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/1fc6e6617cb7c97a015a92a839028eab15cc0823fb7e93729ac36d84361ed3da"
-    },
-    "registerContractTx": {
-      "txHash": "643b5414de61d32518451f8d57e5bd057db5bce0639bdc89cd9cd8e76d24610b",
-      "ledger": 6279313,
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/643b5414de61d32518451f8d57e5bd057db5bce0639bdc89cd9cd8e76d24610b"
-    }
-  },
-  "e2eVerifiedAt": "2026-12-16T11:37:40.616Z",
-  "e2eEventCount": 13,
-  "e2eBalanceDeltas": {
-    "bobXlmDelta": "+50.00 XLM",
-    "bobUsdcDelta": "+25.00 USDC"
-  },
-  "e2eTransactions": [
-    {
-      "step": "create_bounty_xlm",
-      "bountyId": 1,
-      "txHash": "9e3d61f79047669193140f552f1df82e51001a06fd300355832b38e90db74850",
-      "ledger": 6279457,
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/9e3d61f79047669193140f552f1df82e51001a06fd300355832b38e90db74850",
-      "viaPasskey": false
-    },
-    {
-      "step": "b1_submit_prompt_injection",
-      "bountyId": 1,
-      "txHash": "8531c6e3f3560c799a98967fe03b7af3cdff697306eec6dd6eecf2d2ecddb6e8",
-      "ledger": 6279459,
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/8531c6e3f3560c799a98967fe03b7af3cdff697306eec6dd6eecf2d2ecddb6e8",
-      "viaPasskey": false
-    },
-    {
-      "step": "b1_verdict_injection_rejected",
-      "bountyId": 1,
-      "txHash": "da5a9aeab2ebd67d564f531e59aaad8a9d8c5a30d48d7e02ace6068dcb8ed508",
-      "ledger": 6279460,
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/da5a9aeab2ebd67d564f531e59aaad8a9d8c5a30d48d7e02ace6068dcb8ed508",
-      "viaPasskey": false
-    },
-    {
-      "step": "b1_resubmit_passkey_pr",
-      "bountyId": 1,
-      "txHash": "95aec8c382438cddf18580e34fee2b0bdc9c61c755c5feb12628a190e82a35cd",
-      "ledger": 6279462,
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/95aec8c382438cddf18580e34fee2b0bdc9c61c755c5feb12628a190e82a35cd",
-      "viaPasskey": false
-    },
-    {
-      "step": "b1_verdict_passed",
-      "bountyId": 1,
-      "txHash": "434c04dc240aa1f041e0e1391035eb8fd6bfe353cb13fe974c8b14f916745d1a",
-      "ledger": 6279463,
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/434c04dc240aa1f041e0e1391035eb8fd6bfe353cb13fe974c8b14f916745d1a",
-      "viaPasskey": false
-    },
-    {
-      "step": "b1_dispute_passkey",
-      "bountyId": 1,
-      "txHash": "478b215df5ca780c2b137f5c59919252f50e1155abd5a61e0723dbe99b220c48",
-      "ledger": 6279466,
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/478b215df5ca780c2b137f5c59919252f50e1155abd5a61e0723dbe99b220c48",
-      "viaPasskey": true
-    },
-    {
-      "step": "b1_resolve_release_xlm",
-      "bountyId": 1,
-      "txHash": "49dc7e02e11079ccf45d7f59bb2ca5c82cf1e628de26254e0f9c48e1d084bcbd",
-      "ledger": 6279467,
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/49dc7e02e11079ccf45d7f59bb2ca5c82cf1e628de26254e0f9c48e1d084bcbd",
-      "viaPasskey": false
-    },
-    {
-      "step": "b2_create_usdc",
-      "bountyId": 2,
-      "txHash": "b5e91ba8a84302923fd44228c161ae8cbb678df6443dd647cc93e78d1105fd67",
-      "ledger": 6279469,
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/b5e91ba8a84302923fd44228c161ae8cbb678df6443dd647cc93e78d1105fd67",
-      "viaPasskey": false
-    },
-    {
-      "step": "b2_submit_lazy_pr",
-      "bountyId": 2,
-      "txHash": "58897a98ead0532e41a04d27d8c89789496ef266573f4f450df2f06f7ab2d172",
-      "ledger": 6279471,
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/58897a98ead0532e41a04d27d8c89789496ef266573f4f450df2f06f7ab2d172",
-      "viaPasskey": false
-    },
-    {
-      "step": "b2_verdict_lazy_failed",
-      "bountyId": 2,
-      "txHash": "682cc52ae558ba509a43bead6a18912ab5b25944188576d556975cedbcf4f24d",
-      "ledger": 6279472,
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/682cc52ae558ba509a43bead6a18912ab5b25944188576d556975cedbcf4f24d",
-      "viaPasskey": false
-    },
-    {
-      "step": "b2_resubmit_indexer_pr",
-      "bountyId": 2,
-      "txHash": "c6bebfa00179e65549bfdb88c0ffd234208db6be17a0eff2b855ce40f376c835",
-      "ledger": 6279474,
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/c6bebfa00179e65549bfdb88c0ffd234208db6be17a0eff2b855ce40f376c835",
-      "viaPasskey": false
-    },
-    {
-      "step": "b2_verdict_indexer_passed",
-      "bountyId": 2,
-      "txHash": "a4230e8a9514c56146a957aab588011407d8236ce756fe0cad5dbc2204f8e217",
-      "ledger": 6279475,
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/a4230e8a9514c56146a957aab588011407d8236ce756fe0cad5dbc2204f8e217",
-      "viaPasskey": false
-    },
-    {
-      "step": "b2_finalize_release_usdc",
-      "bountyId": 2,
-      "txHash": "fd7994cf3737f4fe15baf9393066add895d8a1290b7579809b61feb2cda1f276",
-      "ledger": 6279480,
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/fd7994cf3737f4fe15baf9393066add895d8a1290b7579809b61feb2cda1f276",
-      "viaPasskey": false
-    }
-  ]
+  "stellarRegistry": null
 }

@@ -53,7 +53,6 @@ export const api = {
     request<{
       bounty: BountyItem;
       events: OnChainEventItem[];
-      claimedPresets?: Record<string, boolean>;
       eventMeta?: { lastSyncedLedger?: number; lastSyncedAt?: string; retentionGapDetected?: boolean };
     }>(`/api/bounties/${id}`),
   listEvents: () =>
@@ -114,18 +113,7 @@ export const api = {
   submitWork: (
     role: RoleId,
     id: number,
-    payload:
-      | { mode: 'github_live'; prUrl: string }
-      | {
-          mode: 'demo_preset';
-          presetId:
-            | 'eurc-valid-pr'
-            | 'passkey-valid-pr'
-            | 'indexer-valid-pr'
-            | 'prompt-injection-pr'
-            | 'lazy-unrelated-pr';
-          freshDemoVariant?: boolean;
-        }
+    payload: { mode: 'github_live'; prUrl: string }
   ) =>
     request<{ bounty: BountyItem; tx: ApiTxReceipt }>(
       `/api/bounties/${id}/submit`,

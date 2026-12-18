@@ -8,7 +8,6 @@ import {
   Loader2,
   Plus,
   SlidersHorizontal,
-  Sparkles,
   Trash2,
   X,
 } from 'lucide-react';
@@ -17,77 +16,16 @@ import type { ActiveBrowserPasskey } from '../passkey';
 import type { TxTrackerController } from '../txTracker';
 import type { BountyItem, RoleId } from '../types';
 
-export type DemoTemplateId = 'eurc' | 'passkey' | 'indexer';
-
 interface CreateBountyModalProps {
   open: boolean;
   role: RoleId;
   canSign?: boolean;
-  initialTemplateId?: DemoTemplateId | null;
-  existingTitles?: string[];
   onClose: () => void;
   onRoleChange: (role: RoleId) => void;
   passkey: ActiveBrowserPasskey | null;
   txTracker: TxTrackerController;
   onCreated: (bounty: BountyItem) => void;
 }
-
-const DEMO_TEMPLATES = [
-  {
-    id: 'eurc' as const,
-    label: 'EURC Whitelist (40 XLM)',
-    title: 'Add multi-token EURC escrow whitelist & decimal guards',
-    repoRef: 'proofpay-demo/soroban-escrow-sdk#58',
-    issueUrl: 'https://github.com/proofpay-demo/soroban-escrow-sdk/issues/58',
-    description:
-      'Support whitelisted EURC SAC escrow deposits with strict 7-decimal stroop validation, conservation tests, and CI checks.',
-    tokenSymbol: 'XLM' as const,
-    amount: '40',
-    challengeWindowSecs: 180,
-    criteria: [
-      'Validate whitelisted SAC token addresses and enforce 7-decimal stroop bounds',
-      'Add unit tests covering multi-asset EURC/XLM conservation invariants',
-      'All CI checks and WASM release build pass cleanly',
-      'Document supported SAC asset onboarding in README',
-    ],
-  },
-  {
-    id: 'passkey' as const,
-    label: 'Passkey SDK (50 XLM)',
-    title: 'Harden Soroban WebAuthn Passkey verification & unit tests',
-    repoRef: 'proofpay-demo/soroban-escrow-sdk#42',
-    issueUrl: 'https://github.com/proofpay-demo/soroban-escrow-sdk/issues/42',
-    description:
-      'Implement replay-safe WebAuthn P-256 verification on Soroban Protocol 30 with unit test coverage and clean CI.',
-    tokenSymbol: 'XLM' as const,
-    amount: '50',
-    challengeWindowSecs: 180,
-    criteria: [
-      'Implement secp256r1 challenge verification with User Presence check',
-      'Add comprehensive Rust unit tests including forged key trap',
-      'All CI checks and WASM release build pass cleanly',
-      'Document security invariants in README or rustdoc',
-    ],
-  },
-  {
-    id: 'indexer' as const,
-    label: 'Soroban Indexer (25 USDC)',
-    title: 'Add cursor-paginated Soroban RPC event indexer & StellarExpert links',
-    repoRef: 'proofpay-demo/soroban-indexer#19',
-    issueUrl: 'https://github.com/proofpay-demo/soroban-indexer/issues/19',
-    description:
-      'Implement cursor-paginated Soroban RPC getEvents decoding, StellarExpert Testnet TX links, and multi-page unit tests.',
-    tokenSymbol: 'USDC' as const,
-    amount: '25',
-    challengeWindowSecs: 15,
-    criteria: [
-      'Implement Soroban RPC getEvents cursor pagination and topic/value decoding',
-      'Add StellarExpert Testnet explorer transaction links',
-      'Include multi-page unit tests verifying event ID and amount assertions',
-      'All CI build and lint checks pass',
-    ],
-  },
-];
 
 function formatChallengeLabel(secs: number): string {
   if (secs < 60) return `${secs}s challenge`;
@@ -99,8 +37,6 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
   open,
   role,
   canSign = true,
-  initialTemplateId = null,
-  existingTitles = [],
   onClose,
   onRoleChange,
   passkey,
@@ -118,7 +54,7 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
   const [issueUrl, setIssueUrl] = useState('');
   const [description, setDescription] = useState('');
   const [tokenSymbol, setTokenSymbol] = useState<'XLM' | 'USDC'>('XLM');
-  const [amount, setAmount] = useState('50');
+  const [amount, setAmount] = useState('10');
   const [challengeWindowSecs, setChallengeWindowSecs] = useState<number>(180);
   const [timingPreset, setTimingPreset] = useState<'demo' | 'production'>('demo');
   const [criteria, setCriteria] = useState<string[]>(['']);
@@ -128,43 +64,11 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const applyTemplate = (tpl: (typeof DEMO_TEMPLATES)[number]) => {
-    setError(null);
-    setImportNotice(null);
-    setImportedRepoId(undefined);
-    setImportedFromGitHub(false);
-    const normalizedExisting = new Set(existingTitles.map((t) => t.trim().toLowerCase()));
-    let nextTitle = tpl.title;
-    if (normalizedExisting.has(nextTitle.trim().toLowerCase())) {
-      let suffix = 2;
-      while (normalizedExisting.has(`${tpl.title} (Run #${suffix})`.toLowerCase())) {
-        suffix += 1;
-      }
-      nextTitle = `${tpl.title} (Run #${suffix})`;
-    }
-    setTitle(nextTitle);
-    setRepoRef(tpl.repoRef);
-    setIssueUrl(tpl.issueUrl);
-    setDescription(tpl.description);
-    setTokenSymbol(tpl.tokenSymbol);
-    setAmount(tpl.amount);
-    setChallengeWindowSecs(tpl.challengeWindowSecs);
-    setCriteria([...tpl.criteria]);
-    setConfirmedCriteria(false);
-  };
-
   useEffect(() => {
     if (!open) return;
     setError(null);
     setImportNotice(null);
     setShowAdvanced(false);
-    if (initialTemplateId) {
-      const tpl = DEMO_TEMPLATES.find((t) => t.id === initialTemplateId);
-      if (tpl) {
-        applyTemplate(tpl);
-        return;
-      }
-    }
     setImportUrl('');
     setImportedRepoId(undefined);
     setImportedFromGitHub(false);
@@ -173,13 +77,13 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
     setIssueUrl('');
     setDescription('');
     setTokenSymbol('XLM');
-    setAmount('50');
+    setAmount('10');
     setChallengeWindowSecs(180);
     setTimingPreset('demo');
     setCriteria(['']);
     setBindPasskey(true);
     setConfirmedCriteria(false);
-  }, [open, initialTemplateId]);
+  }, [open]);
 
   if (!open) return null;
 
@@ -227,7 +131,7 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
     if (!repoRef.trim()) {
       setShowAdvanced(true);
       setError(
-        'Target Repo / Issue Ref (owner/repo#N) is required. Import a GitHub Issue, choose a demo template, or fill it under Advanced Escrow & Passkey Settings.'
+        'Target Repo / Issue Ref (owner/repo#N) is required. Import a public GitHub Issue above or fill it under Advanced Escrow & Passkey Settings.'
       );
       return;
     }
@@ -321,7 +225,7 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
 
         <div className="flex-1 overflow-y-auto px-6 py-5">
           <form id="create-bounty-form" onSubmit={handleSubmit} className="space-y-4">
-            {/* 1. Import Public GitHub Issue or Demo Template */}
+            {/* 1. Import Public GitHub Issue */}
             <div className="space-y-2.5 rounded-2xl border border-violet-400/25 bg-violet-500/[0.08] p-3.5">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-violet-100">
@@ -337,7 +241,7 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
                   type="url"
                   value={importUrl}
                   onChange={(e) => setImportUrl(e.target.value)}
-                  placeholder="https://github.com/owner/repo/issues/42"
+                  placeholder="https://github.com/erick785/proofpay/issues/3"
                   className="flex-1 rounded-xl border border-white/15 bg-[#070513] px-3 py-1.5 font-mono text-xs text-slate-100 placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none"
                 />
                 <button
@@ -359,23 +263,6 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
                   {importNotice}
                 </p>
               )}
-
-              <div className="flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-2">
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400">
-                  <Sparkles className="h-3 w-3 text-amber-300" />
-                  Demo presets:
-                </span>
-                {DEMO_TEMPLATES.map((tpl) => (
-                  <button
-                    key={tpl.id}
-                    type="button"
-                    onClick={() => applyTemplate(tpl)}
-                    className="rounded-lg border border-white/15 bg-white/[0.05] px-2.5 py-1 text-[11px] font-semibold text-slate-200 transition hover:border-violet-400/50 hover:bg-violet-500/15 hover:text-white"
-                  >
-                    {tpl.label}
-                  </button>
-                ))}
-              </div>
             </div>
 
             {error && (
@@ -569,10 +456,10 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
                         className="mt-1 w-full rounded-xl border border-white/15 bg-[#070513] px-2.5 py-1.5 text-xs text-slate-100 focus:border-violet-400/60 focus:outline-none"
                       >
                         <option value={15} className="bg-[#0F0D1E] text-slate-100">
-                          15s (Fast Payout Demo)
+                          15s (Fast Settlement)
                         </option>
                         <option value={180} className="bg-[#0F0D1E] text-slate-100">
-                          3m (Dispute Demo)
+                          3m (Review Window)
                         </option>
                         <option value={172800} className="bg-[#0F0D1E] text-slate-100">
                           48h (Production)
@@ -591,10 +478,10 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
                         className="mt-1 w-full rounded-xl border border-white/15 bg-[#070513] px-2.5 py-1.5 text-xs text-slate-100 focus:border-violet-400/60 focus:outline-none"
                       >
                         <option value="demo" className="bg-[#0F0D1E] text-slate-100">
-                          Demo (7d / 30m / 1h)
+                          Short (7d / 30m / 1h)
                         </option>
                         <option value="production" className="bg-[#0F0D1E] text-slate-100">
-                          Prod (14d / 24h / 7d)
+                          Standard (14d / 24h / 7d)
                         </option>
                       </select>
                     </div>

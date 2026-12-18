@@ -100,7 +100,7 @@ export function formatFriendlyTxError(err: unknown): FriendlyTxError {
       reason:
         'ProofPay verifies repository identity before touching Stellar so unrelated PRs cannot be submitted for this bounty.',
       action:
-        'Paste a PR URL from this bounty’s target repository, or pick one of the matching demo presets.',
+        'Paste a public GitHub PR URL from this bounty’s target repository.',
     };
   }
 

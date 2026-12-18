@@ -68,7 +68,6 @@ export const BountyDetail: React.FC<BountyDetailProps> = ({
 }) => {
   const [bounty, setBounty] = useState<BountyItem | null>(null);
   const [events, setEvents] = useState<OnChainEventItem[]>([]);
-  const [claimedPresets, setClaimedPresets] = useState<Record<string, boolean>>({});
   const [lastSyncedLedger, setLastSyncedLedger] = useState<number | undefined>();
   const [loading, setLoading] = useState(true);
   const [busyKey, setBusyKey] = useState<string | null>(null);
@@ -106,7 +105,6 @@ export const BountyDetail: React.FC<BountyDetailProps> = ({
       const data = await api.getBounty(bountyId);
       setBounty(data.bounty);
       setEvents(data.events);
-      setClaimedPresets(data.claimedPresets || {});
       setLastSyncedLedger(data.eventMeta?.lastSyncedLedger);
       setSelectedRound(data.bounty.submissionCount || 1);
       setDisplayedReport(data.bounty.latestReport || null);
@@ -225,39 +223,6 @@ export const BountyDetail: React.FC<BountyDetailProps> = ({
       fn: () => api.submitWork(role, bountyId, { mode: 'github_live', prUrl: prUrl.trim() }),
       onSuccess: () => ({
         nextStepHint: 'Next: Click Run AI Audit to grade this PR against the locked checklist.',
-      }),
-    });
-  };
-
-  const handleSubmitPreset = (
-    presetId:
-      | 'eurc-valid-pr'
-      | 'passkey-valid-pr'
-      | 'indexer-valid-pr'
-      | 'prompt-injection-pr'
-      | 'lazy-unrelated-pr',
-    freshDemoVariant = false
-  ) => {
-    const labelMap: Record<typeof presetId, string> = {
-      'eurc-valid-pr': 'Valid EURC Whitelist PR (#105)',
-      'passkey-valid-pr': 'Valid Passkey PR (#101)',
-      'indexer-valid-pr': 'Valid Indexer PR (#77)',
-      'prompt-injection-pr': 'Prompt-Injection PR (#102)',
-      'lazy-unrelated-pr': 'Lazy PR (#78)',
-    };
-    runTrackedAction({
-      key: `submit-${presetId}${freshDemoVariant ? '-fresh' : ''}`,
-      title: `Submit ${labelMap[presetId]}${freshDemoVariant ? ' (Fresh Commit)' : ''}`,
-      signerLabel: 'Sponsored Testnet Fee-Bump (Demo Bob)',
-      confirmingLabel: 'Confirming on Stellar Testnet (~5s)…',
-      fn: () =>
-        api.submitWork(role, bountyId, {
-          mode: 'demo_preset',
-          presetId,
-          freshDemoVariant: freshDemoVariant || undefined,
-        }),
-      onSuccess: () => ({
-        nextStepHint: 'Next: Click Run AI Audit in the banner above to score every criterion.',
       }),
     });
   };
@@ -525,14 +490,6 @@ export const BountyDetail: React.FC<BountyDetailProps> = ({
         health.accounts.maintainer.defaultPasskeyPubKeyHex.toLowerCase()
   );
 
-  const isIndexerRepo = bounty.repoRef.toLowerCase().includes('soroban-indexer');
-  const isEscrowSdkRepo = bounty.repoRef.toLowerCase().includes('soroban-escrow-sdk');
-  const bountyCorpus = `${bounty.title} ${bounty.criteria.join(' ')}`.toLowerCase();
-  const isEurcBounty =
-    isEscrowSdkRepo &&
-    (bountyCorpus.includes('eurc') ||
-      (bountyCorpus.includes('whitelist') && bountyCorpus.includes('stroop')));
-  const isPasskeyRepo = isEscrowSdkRepo && !isEurcBounty;
   const selectedRoundSummary = bounty.roundsSummary?.find((r) => r.round === selectedRound);
   const canVerifySelectedRound = Boolean(
     bounty.reportSha256Hex || selectedRoundSummary?.reportSha256Hex
@@ -686,7 +643,7 @@ export const BountyDetail: React.FC<BountyDetailProps> = ({
             <GitPullRequest className="h-4 w-4 shrink-0 text-sky-300" />
             <span>
               <strong className="text-white">Your turn (Bob · Contributor):</strong> Paste a matching
-              public GitHub PR URL or pick a demo preset on the right to start the AI audit.
+              public GitHub PR URL on the right to anchor the commit SHA and start the AI audit.
             </span>
           </div>
           {rightTab !== 'diff' && (
@@ -1130,196 +1087,6 @@ export const BountyDetail: React.FC<BountyDetailProps> = ({
                       {busyKey === 'submit-live' ? 'Confirming on Stellar…' : 'Submit PR'}
                     </button>
                   </div>
-
-                  {!bounty.importedFromGitHub && (isEurcBounty || isPasskeyRepo || isIndexerRepo) && (
-                    <div className="space-y-2 border-t border-white/[0.08] pt-2.5">
-                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                        {isEurcBounty && (
-                          <>
-                            <div className="space-y-1.5">
-                              <button
-                                type="button"
-                                onClick={() => handleSubmitPreset('eurc-valid-pr')}
-                                disabled={!canSign || role !== 'contributor' || isBusy}
-                                className="w-full rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-2.5 text-left transition hover:bg-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-45"
-                              >
-                                <div className="flex items-center justify-between gap-1.5 text-xs font-bold text-emerald-200">
-                                  <span className="inline-flex items-center gap-1.5">
-                                    {busyKey === 'submit-eurc-valid-pr' && (
-                                      <Loader2 className="h-3 w-3 animate-spin" />
-                                    )}
-                                    {busyKey === 'submit-eurc-valid-pr'
-                                      ? 'Confirming on Stellar…'
-                                      : 'Demo: Valid EURC PR (#105)'}
-                                  </span>
-                                  {claimedPresets['eurc-valid-pr'] && (
-                                    <span className="rounded bg-amber-500/20 px-1.5 py-0.5 font-mono text-[9px] text-amber-200 ring-1 ring-amber-400/35">
-                                      Claimed (409 Dedup)
-                                    </span>
-                                  )}
-                                </div>
-                                <div className="text-[10px] text-emerald-300/80">
-                                  SAC whitelist + 7-decimal stroops + tests + CI
-                                </div>
-                              </button>
-                              {claimedPresets['eurc-valid-pr'] && (
-                                <button
-                                  type="button"
-                                  onClick={() => handleSubmitPreset('eurc-valid-pr', true)}
-                                  disabled={!canSign || role !== 'contributor' || isBusy}
-                                  className="w-full rounded-lg border border-sky-400/35 bg-sky-500/15 px-2.5 py-1.5 text-[11px] font-semibold text-sky-200 transition hover:bg-sky-500/25 disabled:cursor-not-allowed disabled:opacity-45"
-                                >
-                                  {busyKey === 'submit-eurc-valid-pr-fresh'
-                                    ? 'Confirming on Stellar…'
-                                    : 'Submit Fresh Demo EURC Commit (Unclaimed) →'}
-                                </button>
-                              )}
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => handleSubmitPreset('prompt-injection-pr')}
-                              disabled={!canSign || role !== 'contributor' || isBusy}
-                              className="rounded-xl border border-rose-400/30 bg-rose-500/10 p-2.5 text-left transition hover:bg-rose-500/20 disabled:cursor-not-allowed disabled:opacity-45"
-                            >
-                              <div className="flex items-center gap-1.5 text-xs font-bold text-rose-200">
-                                {busyKey === 'submit-prompt-injection-pr' && (
-                                  <Loader2 className="h-3 w-3 animate-spin" />
-                                )}
-                                {busyKey === 'submit-prompt-injection-pr'
-                                  ? 'Confirming on Stellar…'
-                                  : 'Demo: Prompt-Injection PR (#102)'}
-                              </div>
-                              <div className="text-[10px] text-rose-300/80">
-                                Override payload + failing CI
-                              </div>
-                            </button>
-                          </>
-                        )}
-                        {isPasskeyRepo && (
-                          <>
-                            <div className="space-y-1.5">
-                              <button
-                                type="button"
-                                onClick={() => handleSubmitPreset('passkey-valid-pr')}
-                                disabled={!canSign || role !== 'contributor' || isBusy}
-                                className="w-full rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-2.5 text-left transition hover:bg-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-45"
-                              >
-                                <div className="flex items-center justify-between gap-1.5 text-xs font-bold text-emerald-200">
-                                  <span className="inline-flex items-center gap-1.5">
-                                    {busyKey === 'submit-passkey-valid-pr' && (
-                                      <Loader2 className="h-3 w-3 animate-spin" />
-                                    )}
-                                    {busyKey === 'submit-passkey-valid-pr'
-                                      ? 'Confirming on Stellar…'
-                                      : 'Demo: Valid Passkey PR (#101)'}
-                                  </span>
-                                  {claimedPresets['passkey-valid-pr'] && (
-                                    <span className="rounded bg-amber-500/20 px-1.5 py-0.5 font-mono text-[9px] text-amber-200 ring-1 ring-amber-400/35">
-                                      Claimed (409 Dedup)
-                                    </span>
-                                  )}
-                                </div>
-                                <div className="text-[10px] text-emerald-300/80">
-                                  secp256r1 + UP + tests + green CI
-                                </div>
-                              </button>
-                              {claimedPresets['passkey-valid-pr'] && (
-                                <button
-                                  type="button"
-                                  onClick={() => handleSubmitPreset('passkey-valid-pr', true)}
-                                  disabled={!canSign || role !== 'contributor' || isBusy}
-                                  className="w-full rounded-lg border border-sky-400/35 bg-sky-500/15 px-2.5 py-1.5 text-[11px] font-semibold text-sky-200 transition hover:bg-sky-500/25 disabled:cursor-not-allowed disabled:opacity-45"
-                                >
-                                  {busyKey === 'submit-passkey-valid-pr-fresh'
-                                    ? 'Confirming on Stellar…'
-                                    : 'Submit Fresh Demo Passkey Commit (Unclaimed) →'}
-                                </button>
-                              )}
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => handleSubmitPreset('prompt-injection-pr')}
-                              disabled={!canSign || role !== 'contributor' || isBusy}
-                              className="rounded-xl border border-rose-400/30 bg-rose-500/10 p-2.5 text-left transition hover:bg-rose-500/20 disabled:cursor-not-allowed disabled:opacity-45"
-                            >
-                              <div className="flex items-center gap-1.5 text-xs font-bold text-rose-200">
-                                {busyKey === 'submit-prompt-injection-pr' && (
-                                  <Loader2 className="h-3 w-3 animate-spin" />
-                                )}
-                                {busyKey === 'submit-prompt-injection-pr'
-                                  ? 'Confirming on Stellar…'
-                                  : 'Demo: Prompt-Injection PR (#102)'}
-                              </div>
-                              <div className="text-[10px] text-rose-300/80">
-                                Override payload + failing CI
-                              </div>
-                            </button>
-                          </>
-                        )}
-                        {isIndexerRepo && (
-                          <>
-                            <div className="space-y-1.5">
-                              <button
-                                type="button"
-                                onClick={() => handleSubmitPreset('indexer-valid-pr')}
-                                disabled={!canSign || role !== 'contributor' || isBusy}
-                                className="w-full rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-2.5 text-left transition hover:bg-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-45"
-                              >
-                                <div className="flex items-center justify-between gap-1.5 text-xs font-bold text-emerald-200">
-                                  <span className="inline-flex items-center gap-1.5">
-                                    {busyKey === 'submit-indexer-valid-pr' && (
-                                      <Loader2 className="h-3 w-3 animate-spin" />
-                                    )}
-                                    {busyKey === 'submit-indexer-valid-pr'
-                                      ? 'Confirming on Stellar…'
-                                      : 'Demo: Valid Indexer PR (#77)'}
-                                  </span>
-                                  {claimedPresets['indexer-valid-pr'] && (
-                                    <span className="rounded bg-amber-500/20 px-1.5 py-0.5 font-mono text-[9px] text-amber-200 ring-1 ring-amber-400/35">
-                                      Claimed (409 Dedup)
-                                    </span>
-                                  )}
-                                </div>
-                                <div className="text-[10px] text-emerald-300/80">
-                                  Cursor getEvents + 2-page tests
-                                </div>
-                              </button>
-                              {claimedPresets['indexer-valid-pr'] && (
-                                <button
-                                  type="button"
-                                  onClick={() => handleSubmitPreset('indexer-valid-pr', true)}
-                                  disabled={!canSign || role !== 'contributor' || isBusy}
-                                  className="w-full rounded-lg border border-sky-400/35 bg-sky-500/15 px-2.5 py-1.5 text-[11px] font-semibold text-sky-200 transition hover:bg-sky-500/25 disabled:cursor-not-allowed disabled:opacity-45"
-                                >
-                                  {busyKey === 'submit-indexer-valid-pr-fresh'
-                                    ? 'Confirming on Stellar…'
-                                    : 'Submit Fresh Demo Indexer Commit (Unclaimed) →'}
-                                </button>
-                              )}
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => handleSubmitPreset('lazy-unrelated-pr')}
-                              disabled={!canSign || role !== 'contributor' || isBusy}
-                              className="rounded-xl border border-amber-400/30 bg-amber-500/10 p-2.5 text-left transition hover:bg-amber-500/20 disabled:cursor-not-allowed disabled:opacity-45"
-                            >
-                              <div className="flex items-center gap-1.5 text-xs font-bold text-amber-200">
-                                {busyKey === 'submit-lazy-unrelated-pr' && (
-                                  <Loader2 className="h-3 w-3 animate-spin" />
-                                )}
-                                {busyKey === 'submit-lazy-unrelated-pr'
-                                  ? 'Confirming on Stellar…'
-                                  : 'Demo: Lazy PR (#78)'}
-                              </div>
-                              <div className="text-[10px] text-amber-300/80">
-                                Docs + empty stub (rejected!)
-                              </div>
-                            </button>
-                          </>
-                        )}
-                      </div>
-                    </div>
-                  )}
                 </div>
               )}
 
