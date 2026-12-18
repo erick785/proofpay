@@ -77,6 +77,7 @@ export interface ImportedGitHubIssue {
 const MAX_FILES_FETCH = 50;
 const MAX_TOTAL_PATCH_CHARS = 120_000;
 const MAX_PER_FILE_PATCH_CHARS = 32_000;
+const IMAGE_ASSET_EXT_RE = /\.(png|jpe?g|webp|gif|ico)$/i;
 
 export function parseUnifiedPatch(patch: string): DiffLine[] {
   if (!patch) return [];
@@ -754,6 +755,7 @@ export async function inspectPullRequest(
       status: string;
       additions: number;
       deletions: number;
+      sha?: string;
       patch?: string;
     }>;
     for (const f of batch) {
@@ -761,7 +763,26 @@ export async function inspectPullRequest(
         truncationReasons.push(`PR exceeds ${MAX_FILES_FETCH}-file inspection cap.`);
         break;
       }
-      const patchMissing = f.patch === undefined;
+      const rawPatchMissing = f.patch === undefined;
+      const isImageAsset = IMAGE_ASSET_EXT_RE.test(f.filename);
+
+      if (rawPatchMissing && isImageAsset) {
+        const blobSha = f.sha ? f.sha.slice(0, 12) : 'unknown';
+        const synthesizedPatch = `@@ -0,0 +1,1 @@\n+[binary image ${f.status}] ${f.filename} (blob ${blobSha})`;
+        files.push({
+          filename: f.filename,
+          status: f.status,
+          additions: f.additions,
+          deletions: f.deletions,
+          patch: synthesizedPatch,
+          patchMissing: false,
+          isBinary: true,
+          lines: parseUnifiedPatch(synthesizedPatch),
+        });
+        continue;
+      }
+
+      const patchMissing = rawPatchMissing;
       const isBinary = patchMissing && (f.additions > 0 || f.deletions > 0);
       let patch = f.patch || '';
       if (patch.length > MAX_PER_FILE_PATCH_CHARS) {

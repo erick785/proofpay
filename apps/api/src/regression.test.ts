@@ -834,4 +834,193 @@ describe('5. Audit P0/P1 Regression Guards (EURC, Skipped CI, CI-First Catalog, 
     assert.equal(rep.promptInjectionDetected, true);
     assert.equal(rep.score, 0);
   });
+
+  it('treats binary image assets without GitHub patch as non-truncated citable evidence', async () => {
+    const sha = '9cbc0bf2e32e1b94a7c8ecb45b5af5dfb14ea953';
+    const mockFetch: typeof fetch = async (input) => {
+      const url = String(input);
+      if (url.endsWith('/pulls/6')) {
+        return mockJsonResponse({
+          html_url: 'https://github.com/org/repo/pull/6',
+          title: 'docs: refresh walkthrough screenshots',
+          body: 'Updates 2 screenshot assets and README.',
+          state: 'open',
+          additions: 4,
+          deletions: 4,
+          changed_files: 3,
+          user: { login: 'dev' },
+          base: { repo: { full_name: 'org/repo', id: 42, private: false } },
+          head: { sha, repo: { full_name: 'org/repo' } },
+        });
+      }
+      if (url.includes('/files')) {
+        return mockJsonResponse([
+          {
+            filename: 'docs/screenshots/01-home.png',
+            status: 'modified',
+            additions: 0,
+            deletions: 0,
+            sha: 'abcdef1234567890fedcba',
+          },
+          {
+            filename: 'docs/screenshots/02-Banner.JPG',
+            status: 'added',
+            additions: 0,
+            deletions: 0,
+          },
+          {
+            filename: 'README.md',
+            status: 'modified',
+            additions: 2,
+            deletions: 1,
+            patch: '@@ -10,1 +10,2 @@\n-old caption\n+updated caption\n+more details',
+          },
+        ]);
+      }
+      if (url.includes('/check-runs')) {
+        return mockJsonResponse({
+          check_runs: [{ id: 1, name: 'Test & Build', status: 'completed', conclusion: 'success' }],
+        });
+      }
+      if (url.endsWith('/status')) {
+        return mockJsonResponse({ statuses: [] });
+      }
+      return mockJsonResponse({}, 404);
+    };
+
+    const snap = await inspectPullRequest(
+      { mode: 'github_live', prUrl: 'https://github.com/org/repo/pull/6', expectedRepoRef: 'org/repo#5' },
+      mockFetch
+    );
+    assert.equal(snap.truncated, false);
+    assert.deepEqual(snap.truncationReasons, []);
+    assert.equal(snap.files.length, 3);
+    assert.equal(snap.files[0].patchMissing, false);
+    assert.equal(snap.files[0].isBinary, true);
+    assert.match(snap.files[0].patch, /\[binary image modified\] docs\/screenshots\/01-home\.png \(blob abcdef123456\)/);
+    assert.match(snap.files[1].patch, /\[binary image added\] docs\/screenshots\/02-Banner\.JPG \(blob unknown\)/);
+
+    const catalog = buildEvidenceCatalog(snap);
+    const items = Array.from(catalog.values());
+    const pngEvidence = items.find((e) => e.file === 'docs/screenshots/01-home.png');
+    const jpgEvidence = items.find((e) => e.file === 'docs/screenshots/02-Banner.JPG');
+    const ciEvidence = items.find((e) => e.kind === 'ci');
+    assert.ok(pngEvidence, 'PNG binary metadata line must be indexed in evidence catalog');
+    assert.ok(jpgEvidence, 'JPG binary metadata line must be indexed in evidence catalog');
+    assert.equal(pngEvidence.lineStart, 1);
+    assert.ok(ciEvidence);
+
+    // Confirm Live LLM receives non-truncated snapshot and can cite the synthesized image evidence
+    const liveRep = await runAiVerification(
+      makeBaseCtx({
+        overrideEngine: 'live_llm',
+        overrideApiKey: 'sk-test-fake',
+        overrideBaseUrl: 'https://mock.llm.local/v1',
+        overrideModel: 'deepseek-flash',
+        targetRepoRef: 'org/repo#5',
+        criteria: ['Replace screenshots with fresh captures', 'CI passes'],
+        pr: snap,
+        fetchImpl: async () =>
+          mockJsonResponse({
+            choices: [
+              {
+                message: {
+                  content: JSON.stringify({
+                    summary: 'Screenshots refreshed and CI green.',
+                    promptInjectionDetected: false,
+                    injectionFindings: [],
+                    criteriaResults: [
+                      {
+                        id: 'c1',
+                        passed: true,
+                        evidence: 'Updated PNG and JPG assets confirmed.',
+                        evidenceIds: [pngEvidence.evidenceId, jpgEvidence.evidenceId],
+                      },
+                      {
+                        id: 'c2',
+                        passed: true,
+                        evidence: 'CI passed.',
+                        evidenceIds: [ciEvidence.evidenceId],
+                      },
+                    ],
+                  }),
+                },
+              },
+            ],
+          }),
+      })
+    );
+    assert.equal(liveRep.outcome, 'PASSED');
+    assert.equal(liveRep.score, 100);
+    assert.equal(liveRep.criteriaResults[0].evidenceRefs[0]?.file, 'docs/screenshots/01-home.png');
+  });
+
+  it('still marks non-image code files without GitHub patch as truncated and holds in NEEDS_REVIEW', async () => {
+    const sha = 'fedcba9876543210fedcba9876543210fedcba98';
+    const mockFetch: typeof fetch = async (input) => {
+      const url = String(input);
+      if (url.endsWith('/pulls/7')) {
+        return mockJsonResponse({
+          html_url: 'https://github.com/org/repo/pull/7',
+          title: 'feat: huge generated code file',
+          body: '',
+          state: 'open',
+          additions: 5000,
+          deletions: 0,
+          changed_files: 1,
+          user: { login: 'dev' },
+          base: { repo: { full_name: 'org/repo', id: 42, private: false } },
+          head: { sha, repo: { full_name: 'org/repo' } },
+        });
+      }
+      if (url.includes('/files')) {
+        return mockJsonResponse([
+          {
+            filename: 'src/oversized.ts',
+            status: 'modified',
+            additions: 5000,
+            deletions: 0,
+            sha: '111122223333444455556666',
+          },
+        ]);
+      }
+      if (url.includes('/check-runs')) {
+        return mockJsonResponse({
+          check_runs: [{ id: 1, name: 'Test & Build', status: 'completed', conclusion: 'success' }],
+        });
+      }
+      if (url.endsWith('/status')) {
+        return mockJsonResponse({ statuses: [] });
+      }
+      return mockJsonResponse({}, 404);
+    };
+
+    const snap = await inspectPullRequest(
+      { mode: 'github_live', prUrl: 'https://github.com/org/repo/pull/7', expectedRepoRef: 'org/repo#5' },
+      mockFetch
+    );
+    assert.equal(snap.truncated, true);
+    assert.ok(snap.truncationReasons.some((r) => r.includes('src/oversized.ts')));
+    assert.equal(snap.files[0].patchMissing, true);
+
+    let llmCalled = false;
+    const heldRep = await runAiVerification(
+      makeBaseCtx({
+        overrideEngine: 'live_llm',
+        overrideApiKey: 'sk-test-fake',
+        overrideBaseUrl: 'https://mock.llm.local/v1',
+        overrideModel: 'deepseek-flash',
+        targetRepoRef: 'org/repo#5',
+        criteria: ['Implement feature safely'],
+        pr: snap,
+        fetchImpl: async () => {
+          llmCalled = true;
+          return mockJsonResponse({}, 500);
+        },
+      })
+    );
+    assert.equal(llmCalled, false);
+    assert.equal(heldRep.outcome, 'NEEDS_REVIEW');
+    assert.equal(heldRep.passed, false);
+  });
 });
