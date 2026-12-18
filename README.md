@@ -2,6 +2,8 @@
 
 **Built for Stellar Hacks: Full Orbit (Protocol 30 · Soroban SDK 30.0.0)**
 
+> **Demo Video (50s):** [Watch the live 4-role Stellar Testnet walkthrough on X →](https://x.com/yerick785/status/2133886069188006298)
+
 ProofPay is an open-source bounty escrow built on Stellar Protocol 30 that lets maintainers lock `XLM` or `USDC` against an immutable SHA-256 hash of acceptance criteria imported from any open public GitHub Issue. When a contributor submits a real public GitHub Pull Request, ProofPay verifies repository identity, evaluates each criterion against fixed-SHA code diff lines and GitHub Actions CI status, and anchors the verification report's SHA-256 hash on-chain. Passing submissions open a challenge window where maintainers can pause payout with a sponsored, gasless P-256 Passkey signature (`env.crypto().secp256r1_verify`); otherwise anyone can trigger payout automatically, and explicit timeout exits guarantee funds can never be stuck.
 
 ---
