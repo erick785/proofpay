@@ -1,0 +1,28 @@
+{
+  "name": "proofpay-mvp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ProofPay — AI-Verified Bounty Escrow on Stellar Protocol 30 with Passkey (secp256r1) Challenge Windows & Sponsored Transactions",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "NODE_USE_ENV_PROXY=1 concurrently -n API,WEB -c cyan,magenta \"npm run dev --workspace=@proofpay/api\" \"npm run dev --workspace=@proofpay/web\"",
+    "test": "npm test --workspace=@proofpay/api",
+    "build": "npm run build --workspace=@proofpay/api && npm run build --workspace=@proofpay/web",
+    "typecheck": "npm run typecheck --workspace=@proofpay/api && npm run typecheck --workspace=@proofpay/web",
+    "test:contracts": "cargo test --workspace",
+    "build:contracts": "stellar contract build",
+    "deploy:testnet": "NODE_USE_ENV_PROXY=1 node scripts/deploy-testnet.mjs",
+    "extend:ttl": "NODE_USE_ENV_PROXY=1 node scripts/extend-ttl.mjs",
+    "publish:registry": "NODE_USE_ENV_PROXY=1 node scripts/publish-registry.mjs",
+    "demo:e2e": "NODE_USE_ENV_PROXY=1 node scripts/verify-e2e.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

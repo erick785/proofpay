@@ -1,0 +1,18 @@
+# Dependencies & builds
+node_modules/
+dist/
+target/
+.vite/
+*.tsbuildinfo
+
+# Local secrets & runtime state (NEVER commit!)
+.env
+.env.local
+.stellar-local/
+apps/api/data/
+*.log
+
+# OS & editor
+.DS_Store
+.vscode/
+.idea/
