@@ -687,11 +687,30 @@ app.post('/api/bounties/:id/verify', async (req, res) => {
     }
 
     const roundArchive = store.getRound(id, chain.submissionCount);
-    const pr = roundArchive?.pr || meta.latestPr;
+    let pr = roundArchive?.pr || meta.latestPr;
     if (!pr || pr.commitSha.slice(0, 40) !== chain.commitSha) {
       return res.status(422).json({
         error: 'Submitted PR snapshot does not match on-chain commit SHA for the active round.',
       });
+    }
+
+    // For real GitHub PRs previously held due to pending CI or diff truncation, refresh live snapshot
+    // while strictly enforcing that the head commit SHA still matches the on-chain anchored commit!
+    if (pr.source === 'github_live' && (pr.ciState !== 'passing' || pr.truncated)) {
+      try {
+        const refreshed = await inspectPullRequest({
+          mode: 'github_live',
+          prUrl: pr.prUrl,
+          expectedRepoRef: chain.repoRef,
+          expectedRepoId: meta.repoId,
+          allowDemoPreset: false,
+        });
+        if (refreshed.commitSha.slice(0, 40) === chain.commitSha) {
+          pr = refreshed;
+        }
+      } catch {
+        // Keep existing snapshot if live GitHub refresh fails transiently
+      }
     }
 
     const report = await runAiVerification({

@@ -75,8 +75,8 @@ export interface ImportedGitHubIssue {
 }
 
 const MAX_FILES_FETCH = 50;
-const MAX_TOTAL_PATCH_CHARS = 50_000;
-const MAX_PER_FILE_PATCH_CHARS = 8_000;
+const MAX_TOTAL_PATCH_CHARS = 120_000;
+const MAX_PER_FILE_PATCH_CHARS = 32_000;
 
 export function parseUnifiedPatch(patch: string): DiffLine[] {
   if (!patch) return [];
@@ -993,7 +993,7 @@ export async function importGitHubIssue(
   for (const line of body.split('\n')) {
     const m = line.match(/^\s*[-*]\s+\[\s?[xX ]?\s?\]\s+(.+)$/);
     if (m && m[1].trim().length >= 4) {
-      extracted.push(m[1].trim().slice(0, 200));
+      extracted.push(m[1].trim().slice(0, 280));
     }
   }
 
