@@ -27,10 +27,20 @@ interface CreateBountyModalProps {
   onCreated: (bounty: BountyItem) => void;
 }
 
-function formatChallengeLabel(secs: number): string {
-  if (secs < 60) return `${secs}s challenge`;
-  if (secs < 3600) return `${Math.round(secs / 60)}m challenge`;
-  return `${Math.round(secs / 3600)}h challenge`;
+function formatReviewWindowLabel(secs: number): string {
+  if (secs < 60) return `${secs}s review`;
+  if (secs < 3600) return `${Math.round(secs / 60)}m review`;
+  return `${Math.round(secs / 3600)}h review`;
+}
+
+function deriveRepoRefFromIssueUrl(input: string): string | null {
+  const trimmed = input.trim();
+  if (!trimmed || trimmed.includes('..')) return null;
+  const match = trimmed.match(
+    /^https:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)\/issues\/([1-9]\d*)(?:\/?|[?#].*)$/
+  );
+  if (!match) return null;
+  return `${match[1]}/${match[2]}#${match[3]}`;
 }
 
 export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
@@ -43,7 +53,7 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
   txTracker,
   onCreated,
 }) => {
-  const [importUrl, setImportUrl] = useState('');
+  const [issueUrl, setIssueUrl] = useState('');
   const [importing, setImporting] = useState(false);
   const [importNotice, setImportNotice] = useState<string | null>(null);
   const [importedRepoId, setImportedRepoId] = useState<number | undefined>(undefined);
@@ -51,12 +61,11 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
 
   const [title, setTitle] = useState('');
   const [repoRef, setRepoRef] = useState('');
-  const [issueUrl, setIssueUrl] = useState('');
   const [description, setDescription] = useState('');
   const [tokenSymbol, setTokenSymbol] = useState<'XLM' | 'USDC'>('XLM');
   const [amount, setAmount] = useState('10');
   const [challengeWindowSecs, setChallengeWindowSecs] = useState<number>(180);
-  const [timingPreset, setTimingPreset] = useState<'demo' | 'production'>('demo');
+  const [timingPreset, setTimingPreset] = useState<'short' | 'standard'>('short');
   const [criteria, setCriteria] = useState<string[]>(['']);
   const [bindPasskey, setBindPasskey] = useState(true);
   const [showAdvanced, setShowAdvanced] = useState(false);
@@ -69,17 +78,16 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
     setError(null);
     setImportNotice(null);
     setShowAdvanced(false);
-    setImportUrl('');
+    setIssueUrl('');
     setImportedRepoId(undefined);
     setImportedFromGitHub(false);
     setTitle('');
     setRepoRef('');
-    setIssueUrl('');
     setDescription('');
     setTokenSymbol('XLM');
     setAmount('10');
     setChallengeWindowSecs(180);
-    setTimingPreset('demo');
+    setTimingPreset('short');
     setCriteria(['']);
     setBindPasskey(true);
     setConfirmedCriteria(false);
@@ -87,16 +95,27 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
 
   if (!open) return null;
 
+  const derivedRepoRef = repoRef.trim() || deriveRepoRefFromIssueUrl(issueUrl) || '';
+
+  const handleIssueUrlChange = (value: string) => {
+    setIssueUrl(value);
+    const derived = deriveRepoRefFromIssueUrl(value);
+    setRepoRef(derived || '');
+    setImportedRepoId(undefined);
+    setImportedFromGitHub(false);
+    setImportNotice(null);
+  };
+
   const handleImportIssue = async () => {
     setError(null);
     setImportNotice(null);
-    if (!importUrl.trim()) {
+    if (!issueUrl.trim()) {
       setError('Paste a public GitHub Issue URL (https://github.com/owner/repo/issues/N).');
       return;
     }
     setImporting(true);
     try {
-      const { issue } = await api.importGitHubIssue(importUrl.trim());
+      const { issue } = await api.importGitHubIssue(issueUrl.trim());
       setTitle(issue.title);
       setRepoRef(issue.repoRef);
       setIssueUrl(issue.issueUrl);
@@ -128,10 +147,10 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
       setError('Only Maintainer · Alice can create and fund new bounties. Switch role first.');
       return;
     }
-    if (!repoRef.trim()) {
-      setShowAdvanced(true);
+    const effectiveRepoRef = repoRef.trim() || deriveRepoRefFromIssueUrl(issueUrl) || '';
+    if (!effectiveRepoRef) {
       setError(
-        'Target Repo / Issue Ref (owner/repo#N) is required. Import a public GitHub Issue above or fill it under Advanced Escrow & Passkey Settings.'
+        'Enter a valid GitHub Issue URL (https://github.com/owner/repo/issues/N) above before locking funds.'
       );
       return;
     }
@@ -148,24 +167,24 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
     setSubmitting(true);
     const txId = txTracker.start({
       title: `Create & Lock Bounty (${amount} ${tokenSymbol})`,
-      signerLabel: 'Sponsored Testnet Fee-Bump (Demo Alice)',
+      signerLabel: 'Sponsored Testnet Fee-Bump (Alice)',
       confirmingLabel: 'Confirming on Stellar Testnet (~5s)…',
     });
     try {
       const res = await api.createBounty(role, {
         title,
         description,
-        repoRef: repoRef.trim(),
+        repoRef: effectiveRepoRef,
         repoId: importedRepoId,
-        issueUrl,
+        issueUrl: issueUrl.trim(),
         importedFromGitHub,
         tokenSymbol,
         amount,
         criteria: cleanedCriteria,
-        submissionWindowSecs: timingPreset === 'demo' ? 7 * 86400 : 14 * 86400,
-        reviewWindowSecs: timingPreset === 'demo' ? 1800 : 86400,
+        submissionWindowSecs: timingPreset === 'short' ? 7 * 86400 : 14 * 86400,
+        reviewWindowSecs: timingPreset === 'short' ? 1800 : 86400,
         challengeWindowSecs,
-        disputeWindowSecs: timingPreset === 'demo' ? 3600 : 7 * 86400,
+        disputeWindowSecs: timingPreset === 'short' ? 3600 : 7 * 86400,
         bindPasskey,
         passkeyPubKeyHex: bindPasskey && passkey ? passkey.publicKeyHex : undefined,
         passkeySource: bindPasskey && passkey ? passkey.mode : undefined,
@@ -196,11 +215,10 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
   };
 
   const advancedSummaryParts = [
-    formatChallengeLabel(challengeWindowSecs),
-    bindPasskey ? 'Passkey bound' : 'Passkey off',
-    timingPreset === 'demo' ? 'Demo exit bounds' : 'Prod exit bounds',
-    repoRef.trim() ? repoRef.trim() : null,
-  ].filter(Boolean);
+    formatReviewWindowLabel(challengeWindowSecs),
+    bindPasskey ? 'Passkey Shield on' : 'Passkey Shield off',
+    timingPreset === 'short' ? 'Short timeouts' : 'Standard timeouts',
+  ];
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-end bg-black/70 backdrop-blur-md">
@@ -225,22 +243,27 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
 
         <div className="flex-1 overflow-y-auto px-6 py-5">
           <form id="create-bounty-form" onSubmit={handleSubmit} className="space-y-4">
-            {/* 1. Import Public GitHub Issue */}
+            {/* 1. GitHub Issue URL */}
             <div className="space-y-2.5 rounded-2xl border border-violet-400/25 bg-violet-500/[0.08] p-3.5">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-violet-100">
+                <label
+                  htmlFor="github-issue-url-input"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-violet-100"
+                >
                   <Download className="h-3.5 w-3.5 text-violet-300" />
-                  Import Public GitHub Issue
-                </span>
+                  GitHub Issue URL
+                </label>
                 <span className="font-mono text-[10px] text-sky-300/90">
                   Open public issues only
                 </span>
               </div>
               <div className="flex gap-2">
                 <input
+                  id="github-issue-url-input"
                   type="url"
-                  value={importUrl}
-                  onChange={(e) => setImportUrl(e.target.value)}
+                  required
+                  value={issueUrl}
+                  onChange={(e) => handleIssueUrlChange(e.target.value)}
                   placeholder="https://github.com/erick785/proofpay/issues/3"
                   className="flex-1 rounded-xl border border-white/15 bg-[#070513] px-3 py-1.5 font-mono text-xs text-slate-100 placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none"
                 />
@@ -258,6 +281,13 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
                   Import
                 </button>
               </div>
+              {derivedRepoRef && (
+                <div className="flex items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-500/15 px-2.5 py-0.5 font-mono text-[11px] font-medium text-sky-200">
+                    Target: {derivedRepoRef}
+                  </span>
+                </div>
+              )}
               {importNotice && (
                 <p className="rounded-lg border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-1.5 text-[11px] text-emerald-200">
                   {importNotice}
@@ -417,38 +447,7 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
                       <label className="block text-xs font-semibold text-slate-200">
-                        Target Repo / Issue Ref
-                      </label>
-                      <input
-                        type="text"
-                        value={repoRef}
-                        onChange={(e) => {
-                          setRepoRef(e.target.value);
-                          setImportedRepoId(undefined);
-                          setImportedFromGitHub(false);
-                        }}
-                        placeholder="owner/repo#42"
-                        className="mt-1 w-full rounded-xl border border-white/15 bg-[#070513] px-3 py-1.5 font-mono text-xs text-slate-100 placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-200">
-                        Issue URL
-                      </label>
-                      <input
-                        type="url"
-                        value={issueUrl}
-                        onChange={(e) => setIssueUrl(e.target.value)}
-                        placeholder="https://github.com/owner/repo/issues/42"
-                        className="mt-1 w-full rounded-xl border border-white/15 bg-[#070513] px-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-200">
-                        Challenge Window (D)
+                        Review Window
                       </label>
                       <select
                         value={challengeWindowSecs}
@@ -459,31 +458,37 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
                           15s (Fast Settlement)
                         </option>
                         <option value={180} className="bg-[#0F0D1E] text-slate-100">
-                          3m (Review Window)
+                          3m (Standard Review)
                         </option>
                         <option value={172800} className="bg-[#0F0D1E] text-slate-100">
-                          48h (Production)
+                          48h (Extended Review)
                         </option>
                       </select>
+                      <p className="mt-1 text-[11px] leading-snug text-slate-400">
+                        Wait period to review or dispute before payout unlocks
+                      </p>
                     </div>
                     <div>
                       <label className="block text-xs font-semibold text-slate-200">
-                        Exit Bounds (T/V/R)
+                        Safety Timeouts
                       </label>
                       <select
                         value={timingPreset}
                         onChange={(e) =>
-                          setTimingPreset(e.target.value as 'demo' | 'production')
+                          setTimingPreset(e.target.value as 'short' | 'standard')
                         }
                         className="mt-1 w-full rounded-xl border border-white/15 bg-[#070513] px-2.5 py-1.5 text-xs text-slate-100 focus:border-violet-400/60 focus:outline-none"
                       >
-                        <option value="demo" className="bg-[#0F0D1E] text-slate-100">
+                        <option value="short" className="bg-[#0F0D1E] text-slate-100">
                           Short (7d / 30m / 1h)
                         </option>
-                        <option value="production" className="bg-[#0F0D1E] text-slate-100">
+                        <option value="standard" className="bg-[#0F0D1E] text-slate-100">
                           Standard (14d / 24h / 7d)
                         </option>
                       </select>
+                      <p className="mt-1 text-[11px] leading-snug text-slate-400">
+                        Bounty deadline / AI audit timeout / Dispute timeout — prevents locked funds
+                      </p>
                     </div>
                   </div>
 
@@ -497,12 +502,10 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
                     <div className="text-xs">
                       <div className="flex items-center gap-1.5 font-semibold text-slate-100">
                         <Fingerprint className="h-3.5 w-3.5 text-emerald-400" />
-                        Bind P-256 Passkey for Gasless secp256r1 Disputes
+                        Passkey Dispute Shield (Gasless Touch ID / Face ID)
                       </div>
                       <p className="mt-0.5 text-[11px] text-slate-400">
-                        {passkey
-                          ? `Active key: ${passkey.label} (${passkey.mode}).`
-                          : "Defaults to Alice's local demo P-256 key (or configure WebAuthn / Demo RAM P-256 in On-Chain Proof)."}
+                        Lets the maintainer freeze an AI payout during the review window with Touch ID or Face ID — zero gas fees.
                       </p>
                     </div>
                   </label>
