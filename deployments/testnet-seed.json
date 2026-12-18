@@ -2,8 +2,8 @@
   "version": 2,
   "contractId": "CB3KEROZOX75BC3OW5TGPST26JTI7NGYR63KMUH6VNZO2UCDOJWLAACV",
   "network": "testnet",
-  "exportedAt": "2026-12-18T09:35:35.532Z",
-  "note": "Public read-only seed metadata, AI verification report, and cached on-chain events for the live Stellar Testnet contract (1 real GitHub Issue #3 / PR #4 Released bounty). Zero secrets.",
+  "exportedAt": "2026-12-18T10:48:36.237Z",
+  "note": "Public read-only seed metadata, AI verification reports, and cached on-chain events for the live Stellar Testnet contract (2 real GitHub Released bounties: #1 Issue #3/PR #4 and #2 Issue #5/PR #6). Zero secrets.",
   "bounties": {
     "1": {
       "id": 1,
@@ -1768,9 +1768,1093 @@
         "evaluatedAt": "2026-12-18T09:34:36.472Z"
       },
       "reportSha256Hex": "8f649082cf64980219ba1221fa31cddc97d58c04adf37f7db2314f46b175a9af"
+    },
+    "2": {
+      "id": 2,
+      "title": "Refresh Product Walkthrough screenshots and README captions to match the cleaned-up UI",
+      "description": "Update the `Product Walkthrough` screenshots in `docs/screenshots/` and their descriptions in `README.md` so hackathon judges see the latest decluttered ProofPay interface (no Demo presets, clean single real GitHub Bounty #1, deduplicated Create Bounty drawer, simplified Workbench, and unified My Ledger).\n\n### Acceptance Criteria\n- [ ] Replace `docs/screenshots/01-bounty-board.png`, `02-create-bounty-drawer.png`, `03-workbench-code-diff.png`, `04-workbench-onchain-proof.png`, and `05-my-ledger.p",
+      "repoRef": "erick785/proofpay#5",
+      "repoId": 1501779359,
+      "issueUrl": "https://github.com/erick785/proofpay/issues/5",
+      "importedFromGitHub": true,
+      "tokenSymbol": "XLM",
+      "amountDisplay": "10",
+      "amountStroops": "100000000",
+      "criteria": [
+        "Replace `docs/screenshots/01-bounty-board.png`, `02-create-bounty-drawer.png`, `03-workbench-code-diff.png`, `04-workbench-onchain-proof.png`, and `05-my-ledger.png` with fresh 1280x900 captures of the current cleaned-up UI",
+        "Update the `## Product Walkthrough` captions in `README.md` to match the current UI (removing outdated references to `T/V/D/R`, `Posted by Alice / Submitted by Bob / All Activity` filter tabs, and legacy layout notes)",
+        "All GitHub Actions CI checks (`npm test` and `npm run build`) pass cleanly"
+      ],
+      "criteriaHashHex": "4757320d1ba0d72da279410f80d0c386e9a50f2d5a4ddd3cbebb37e7912e1ca3",
+      "submissionWindowSecs": 604800,
+      "reviewWindowSecs": 1800,
+      "challengeWindowSecs": 180,
+      "disputeWindowSecs": 3600,
+      "passkeyBound": true,
+      "passkeyFingerprint": "1a8f9432fedcd492",
+      "passkeySource": "server_demo_passkey",
+      "rounds": {
+        "1": {
+          "round": 1,
+          "pr": {
+            "source": "github_live",
+            "prUrl": "https://github.com/erick785/proofpay/pull/6",
+            "baseRepo": "erick785/proofpay",
+            "baseRepoId": 1501779359,
+            "headRepo": "erick785/proofpay",
+            "isFork": false,
+            "prNumber": 6,
+            "title": "docs: refresh Product Walkthrough screenshots and README captions",
+            "body": "Closes #5\n\n## Summary\n- Replaced `docs/screenshots/01-bounty-board.png` through `05-my-ledger.png` with fresh `1280x900` captures of the cleaned-up ProofPay UI (single real GitHub Bounty `#1`, deduplicated Create Bounty drawer with expanded `Review Window` / `Safety Timeouts` / `Passkey Dispute Shield`, simplified Workbench with `Passkey Protected` / `Copy Link` / plain-English AI summary / single-file diff, `On-Chain Proof & Events` with `MATCH VERIFIED`, and unified `My Ledger`).\n- Updated `## Product Walkthrough` captions in `README.md` to match the current interface and removed outdated references to `T/V/D/R`, `Posted by Alice / Submitted by Bob / All Activity` filter tabs, and legacy layout notes.\n\n## Verification\n- Verified all 5 PNGs are `1280x900` with `overflowX === false` and 0 browser console errors.\n- `npm test` (20/20 passed) and `npm run build` (0 errors).",
+            "author": "erick785",
+            "commitSha": "9cbc0bf2e32e1b94a7c8ecb45b5af5dfb14ea953",
+            "state": "open",
+            "changedFilesTotal": 6,
+            "changedFilesFetched": 6,
+            "truncated": false,
+            "truncationReasons": [],
+            "additions": 7,
+            "deletions": 7,
+            "files": [
+              {
+                "filename": "README.md",
+                "status": "modified",
+                "additions": 7,
+                "deletions": 7,
+                "patch": "@@ -51,24 +51,24 @@ npm run demo:e2e             # Full live Stellar Testnet E2E suite (requires loc\n \n ## Product Walkthrough\n \n-### 1. Bounties Home — Summary Strip, 3-Step Onboarding & Next-Step Cards\n-Single-row header with role-colored signer switcher (`Maintainer · Alice`, `Contributor · Bob`, `Arbiter · Carol`), live Testnet summary strip, dismissible 3-step onboarding bar, status filters, inline search, and bounty cards with live next-step settlement indicators.\n+### 1. Bounties Home — Live Testnet Escrow Board\n+Single-row header with live engine status (`Testnet · Live LLM`), role switcher (`Maintainer · Alice`, `Contributor · Bob`, `Arbiter · Carol`), live Testnet summary strip, dismissible quick-start guide with `Import GitHub Issue`, status filters, inline search, and real GitHub bounty cards with settlement indicators.\n ![Bounties Home](./docs/screenshots/01-bounty-board.png)\n \n ### 2. Create Bounty Drawer — GitHub Issue Import & Escrowed Funding\n-Import any open public GitHub Issue, set reward (`XLM` or `USDC` SAC) and immutable SHA-256 acceptance criteria, and expand `Advanced Escrow & Passkey Settings` for repo binding, timeout windows (`T/V/D/R`), and Passkey configuration.\n+Paste a single `GitHub Issue URL` to import an open public issue and auto-derive its target repository, configure reward (`XLM` or `USDC` SAC) and immutable SHA-256 acceptance checklist, and expand `Advanced Escrow & Passkey Settings` for `Review Window`, `Safety Timeouts`, and `Passkey Dispute Shield` (gasless Touch ID / Face ID).\n ![Create Bounty Drawer](./docs/screenshots/02-create-bounty-drawer.png)\n \n-### 3. Split Audit Workbench — Criteria & Slim 2-Row Line-Anchored Code Diff\n-Truthful branching lifecycle stepper, unified `Criteria & AI Audit` card with round selector, and slim 2-row diff viewer with live GitHub Actions CI status — clicking any criterion expands its reasoning inline and highlights the cited code line.\n+### 3. Split Audit Workbench — Criteria & Line-Anchored Code Diff\n+Clean bounty header (`Passkey Protected`, `Copy Link`), branching lifecycle stepper, unified `Criteria & AI Audit` card with plain-English summaries, and line-anchored `Code Diff` viewer with live GitHub Actions CI status — clicking any criterion expands its reasoning inline and highlights the cited diff line.\n ![Split Workbench Code Diff](./docs/screenshots/03-workbench-code-diff.png)\n \n ### 4. Split Audit Workbench — On-Chain Proof & Events\n Switch to `On-Chain Proof & Events` to recompute canonical report SHA-256 against Soroban Testnet storage (`MATCH VERIFIED`) alongside human-readable contract events and clickable StellarExpert TX links.\n ![Split Workbench On-Chain Proof and Events](./docs/screenshots/04-workbench-onchain-proof.png)\n \n-### 5. My Ledger — Role-Synced Per-Asset SAC Accounting & Audit Log\n-Automatically syncs to the active navbar role (`Posted by Alice`, `Submitted by Bob`, or `All Activity`) with manual override tabs, strictly separated `XLM` and `USDC` balances, and a collapsible on-chain audit log.\n+### 5. My Ledger — Unified Per-Asset SAC Accounting & Audit Log\n+Clean unified escrow ledger with one-click `Refresh`, strictly separated `XLM` and `USDC` SAC balance cards, settlement positions table with StellarExpert TX links, and a collapsible on-chain audit log.\n ![My Ledger](./docs/screenshots/05-my-ledger.png)\n \n ### 6. Live Stellar Transaction Progress Toast & Guided Next-Step Flow",
+                "patchMissing": false,
+                "isBinary": false,
+                "lines": [
+                  {
+                    "lineNumber": null,
+                    "oldLineNumber": null,
+                    "type": "hunk",
+                    "text": "@@ -51,24 +51,24 @@ npm run demo:e2e             # Full live Stellar Testnet E2E suite (requires loc"
+                  },
+                  {
+                    "lineNumber": 51,
+                    "oldLineNumber": 51,
+                    "type": "ctx",
+                    "text": ""
+                  },
+                  {
+                    "lineNumber": 52,
+                    "oldLineNumber": 52,
+                    "type": "ctx",
+                    "text": "## Product Walkthrough"
+                  },
+                  {
+                    "lineNumber": 53,
+                    "oldLineNumber": 53,
+                    "type": "ctx",
+                    "text": ""
+                  },
+                  {
+                    "lineNumber": null,
+                    "oldLineNumber": 54,
+                    "type": "del",
+                    "text": "### 1. Bounties Home — Summary Strip, 3-Step Onboarding & Next-Step Cards"
+                  },
+                  {
+                    "lineNumber": null,
+                    "oldLineNumber": 55,
+                    "type": "del",
+                    "text": "Single-row header with role-colored signer switcher (`Maintainer · Alice`, `Contributor · Bob`, `Arbiter · Carol`), live Testnet summary strip, dismissible 3-step onboarding bar, status filters, inline search, and bounty cards with live next-step settlement indicators."
+                  },
+                  {
+                    "lineNumber": 54,
+                    "oldLineNumber": null,
+                    "type": "add",
+                    "text": "### 1. Bounties Home — Live Testnet Escrow Board"
+                  },
+                  {
+                    "lineNumber": 55,
+                    "oldLineNumber": null,
+                    "type": "add",
+                    "text": "Single-row header with live engine status (`Testnet · Live LLM`), role switcher (`Maintainer · Alice`, `Contributor · Bob`, `Arbiter · Carol`), live Testnet summary strip, dismissible quick-start guide with `Import GitHub Issue`, status filters, inline search, and real GitHub bounty cards with settlement indicators."
+                  },
+                  {
+                    "lineNumber": 56,
+                    "oldLineNumber": 56,
+                    "type": "ctx",
+                    "text": "![Bounties Home](./docs/screenshots/01-bounty-board.png)"
+                  },
+                  {
+                    "lineNumber": 57,
+                    "oldLineNumber": 57,
+                    "type": "ctx",
+                    "text": ""
+                  },
+                  {
+                    "lineNumber": 58,
+                    "oldLineNumber": 58,
+                    "type": "ctx",
+                    "text": "### 2. Create Bounty Drawer — GitHub Issue Import & Escrowed Funding"
+                  },
+                  {
+                    "lineNumber": null,
+                    "oldLineNumber": 59,
+                    "type": "del",
+                    "text": "Import any open public GitHub Issue, set reward (`XLM` or `USDC` SAC) and immutable SHA-256 acceptance criteria, and expand `Advanced Escrow & Passkey Settings` for repo binding, timeout windows (`T/V/D/R`), and Passkey configuration."
+                  },
+                  {
+                    "lineNumber": 59,
+                    "oldLineNumber": null,
+                    "type": "add",
+                    "text": "Paste a single `GitHub Issue URL` to import an open public issue and auto-derive its target repository, configure reward (`XLM` or `USDC` SAC) and immutable SHA-256 acceptance checklist, and expand `Advanced Escrow & Passkey Settings` for `Review Window`, `Safety Timeouts`, and `Passkey Dispute Shield` (gasless Touch ID / Face ID)."
+                  },
+                  {
+                    "lineNumber": 60,
+                    "oldLineNumber": 60,
+                    "type": "ctx",
+                    "text": "![Create Bounty Drawer](./docs/screenshots/02-create-bounty-drawer.png)"
+                  },
+                  {
+                    "lineNumber": 61,
+                    "oldLineNumber": 61,
+                    "type": "ctx",
+                    "text": ""
+                  },
+                  {
+                    "lineNumber": null,
+                    "oldLineNumber": 62,
+                    "type": "del",
+                    "text": "### 3. Split Audit Workbench — Criteria & Slim 2-Row Line-Anchored Code Diff"
+                  },
+                  {
+                    "lineNumber": null,
+                    "oldLineNumber": 63,
+                    "type": "del",
+                    "text": "Truthful branching lifecycle stepper, unified `Criteria & AI Audit` card with round selector, and slim 2-row diff viewer with live GitHub Actions CI status — clicking any criterion expands its reasoning inline and highlights the cited code line."
+                  },
+                  {
+                    "lineNumber": 62,
+                    "oldLineNumber": null,
+                    "type": "add",
+                    "text": "### 3. Split Audit Workbench — Criteria & Line-Anchored Code Diff"
+                  },
+                  {
+                    "lineNumber": 63,
+                    "oldLineNumber": null,
+                    "type": "add",
+                    "text": "Clean bounty header (`Passkey Protected`, `Copy Link`), branching lifecycle stepper, unified `Criteria & AI Audit` card with plain-English summaries, and line-anchored `Code Diff` viewer with live GitHub Actions CI status — clicking any criterion expands its reasoning inline and highlights the cited diff line."
+                  },
+                  {
+                    "lineNumber": 64,
+                    "oldLineNumber": 64,
+                    "type": "ctx",
+                    "text": "![Split Workbench Code Diff](./docs/screenshots/03-workbench-code-diff.png)"
+                  },
+                  {
+                    "lineNumber": 65,
+                    "oldLineNumber": 65,
+                    "type": "ctx",
+                    "text": ""
+                  },
+                  {
+                    "lineNumber": 66,
+                    "oldLineNumber": 66,
+                    "type": "ctx",
+                    "text": "### 4. Split Audit Workbench — On-Chain Proof & Events"
+                  },
+                  {
+                    "lineNumber": 67,
+                    "oldLineNumber": 67,
+                    "type": "ctx",
+                    "text": "Switch to `On-Chain Proof & Events` to recompute canonical report SHA-256 against Soroban Testnet storage (`MATCH VERIFIED`) alongside human-readable contract events and clickable StellarExpert TX links."
+                  },
+                  {
+                    "lineNumber": 68,
+                    "oldLineNumber": 68,
+                    "type": "ctx",
+                    "text": "![Split Workbench On-Chain Proof and Events](./docs/screenshots/04-workbench-onchain-proof.png)"
+                  },
+                  {
+                    "lineNumber": 69,
+                    "oldLineNumber": 69,
+                    "type": "ctx",
+                    "text": ""
+                  },
+                  {
+                    "lineNumber": null,
+                    "oldLineNumber": 70,
+                    "type": "del",
+                    "text": "### 5. My Ledger — Role-Synced Per-Asset SAC Accounting & Audit Log"
+                  },
+                  {
+                    "lineNumber": null,
+                    "oldLineNumber": 71,
+                    "type": "del",
+                    "text": "Automatically syncs to the active navbar role (`Posted by Alice`, `Submitted by Bob`, or `All Activity`) with manual override tabs, strictly separated `XLM` and `USDC` balances, and a collapsible on-chain audit log."
+                  },
+                  {
+                    "lineNumber": 70,
+                    "oldLineNumber": null,
+                    "type": "add",
+                    "text": "### 5. My Ledger — Unified Per-Asset SAC Accounting & Audit Log"
+                  },
+                  {
+                    "lineNumber": 71,
+                    "oldLineNumber": null,
+                    "type": "add",
+                    "text": "Clean unified escrow ledger with one-click `Refresh`, strictly separated `XLM` and `USDC` SAC balance cards, settlement positions table with StellarExpert TX links, and a collapsible on-chain audit log."
+                  },
+                  {
+                    "lineNumber": 72,
+                    "oldLineNumber": 72,
+                    "type": "ctx",
+                    "text": "![My Ledger](./docs/screenshots/05-my-ledger.png)"
+                  },
+                  {
+                    "lineNumber": 73,
+                    "oldLineNumber": 73,
+                    "type": "ctx",
+                    "text": ""
+                  },
+                  {
+                    "lineNumber": 74,
+                    "oldLineNumber": 74,
+                    "type": "ctx",
+                    "text": "### 6. Live Stellar Transaction Progress Toast & Guided Next-Step Flow"
+                  }
+                ]
+              },
+              {
+                "filename": "docs/screenshots/01-bounty-board.png",
+                "status": "modified",
+                "additions": 0,
+                "deletions": 0,
+                "patch": "@@ -0,0 +1,1 @@\n+[binary image modified] docs/screenshots/01-bounty-board.png (blob b5832f3a6ab2)",
+                "patchMissing": false,
+                "isBinary": true,
+                "lines": [
+                  {
+                    "lineNumber": null,
+                    "oldLineNumber": null,
+                    "type": "hunk",
+                    "text": "@@ -0,0 +1,1 @@"
+                  },
+                  {
+                    "lineNumber": 1,
+                    "oldLineNumber": null,
+                    "type": "add",
+                    "text": "[binary image modified] docs/screenshots/01-bounty-board.png (blob b5832f3a6ab2)"
+                  }
+                ]
+              },
+              {
+                "filename": "docs/screenshots/02-create-bounty-drawer.png",
+                "status": "modified",
+                "additions": 0,
+                "deletions": 0,
+                "patch": "@@ -0,0 +1,1 @@\n+[binary image modified] docs/screenshots/02-create-bounty-drawer.png (blob f2f21ec0ebca)",
+                "patchMissing": false,
+                "isBinary": true,
+                "lines": [
+                  {
+                    "lineNumber": null,
+                    "oldLineNumber": null,
+                    "type": "hunk",
+                    "text": "@@ -0,0 +1,1 @@"
+                  },
+                  {
+                    "lineNumber": 1,
+                    "oldLineNumber": null,
+                    "type": "add",
+                    "text": "[binary image modified] docs/screenshots/02-create-bounty-drawer.png (blob f2f21ec0ebca)"
+                  }
+                ]
+              },
+              {
+                "filename": "docs/screenshots/03-workbench-code-diff.png",
+                "status": "modified",
+                "additions": 0,
+                "deletions": 0,
+                "patch": "@@ -0,0 +1,1 @@\n+[binary image modified] docs/screenshots/03-workbench-code-diff.png (blob d0de16a93417)",
+                "patchMissing": false,
+                "isBinary": true,
+                "lines": [
+                  {
+                    "lineNumber": null,
+                    "oldLineNumber": null,
+                    "type": "hunk",
+                    "text": "@@ -0,0 +1,1 @@"
+                  },
+                  {
+                    "lineNumber": 1,
+                    "oldLineNumber": null,
+                    "type": "add",
+                    "text": "[binary image modified] docs/screenshots/03-workbench-code-diff.png (blob d0de16a93417)"
+                  }
+                ]
+              },
+              {
+                "filename": "docs/screenshots/04-workbench-onchain-proof.png",
+                "status": "modified",
+                "additions": 0,
+                "deletions": 0,
+                "patch": "@@ -0,0 +1,1 @@\n+[binary image modified] docs/screenshots/04-workbench-onchain-proof.png (blob d81f156f4656)",
+                "patchMissing": false,
+                "isBinary": true,
+                "lines": [
+                  {
+                    "lineNumber": null,
+                    "oldLineNumber": null,
+                    "type": "hunk",
+                    "text": "@@ -0,0 +1,1 @@"
+                  },
+                  {
+                    "lineNumber": 1,
+                    "oldLineNumber": null,
+                    "type": "add",
+                    "text": "[binary image modified] docs/screenshots/04-workbench-onchain-proof.png (blob d81f156f4656)"
+                  }
+                ]
+              },
+              {
+                "filename": "docs/screenshots/05-my-ledger.png",
+                "status": "modified",
+                "additions": 0,
+                "deletions": 0,
+                "patch": "@@ -0,0 +1,1 @@\n+[binary image modified] docs/screenshots/05-my-ledger.png (blob b672af125264)",
+                "patchMissing": false,
+                "isBinary": true,
+                "lines": [
+                  {
+                    "lineNumber": null,
+                    "oldLineNumber": null,
+                    "type": "hunk",
+                    "text": "@@ -0,0 +1,1 @@"
+                  },
+                  {
+                    "lineNumber": 1,
+                    "oldLineNumber": null,
+                    "type": "add",
+                    "text": "[binary image modified] docs/screenshots/05-my-ledger.png (blob b672af125264)"
+                  }
+                ]
+              }
+            ],
+            "checks": [
+              {
+                "id": "check-run-155061286352",
+                "name": "Test & Build (@proofpay/api + @proofpay/web)",
+                "status": "completed",
+                "conclusion": "success",
+                "source": "check_run",
+                "url": "https://github.com/erick785/proofpay/actions/runs/50273433200/job/155061286352"
+              }
+            ],
+            "ciState": "passing",
+            "ciPassing": true,
+            "snapshotHash": "dff1f47adff5d63b3ad2dec25fa7eebd4c95a02e79ee754ce6e5ce5423938e1d",
+            "fetchedAt": "2026-12-18T10:26:55.963Z"
+          },
+          "report": {
+            "version": 2,
+            "schemaVersion": "proofpay.report.v2",
+            "network": "testnet",
+            "contractId": "CB3KEROZOX75BC3OW5TGPST26JTI7NGYR63KMUH6VNZO2UCDOJWLAACV",
+            "bountyId": 2,
+            "round": 1,
+            "repo": "erick785/proofpay",
+            "prUrl": "https://github.com/erick785/proofpay/pull/6",
+            "prSource": "github_live",
+            "commitSha": "9cbc0bf2e32e1b94a7c8ecb45b5af5dfb14ea953",
+            "recipient": "GDCTJRXUNELSGEV6I4WUYW2446M63YUE2RTMRP2Z3PJ3HUTHGFCIATD4",
+            "criteriaHash": "4757320d1ba0d72da279410f80d0c386e9a50f2d5a4ddd3cbebb37e7912e1ca3",
+            "snapshotHash": "dff1f47adff5d63b3ad2dec25fa7eebd4c95a02e79ee754ce6e5ce5423938e1d",
+            "engineMode": "live_llm",
+            "engineLabel": "LIVE LLM",
+            "model": "deepseek-flash",
+            "outcome": "PASSED",
+            "passed": true,
+            "score": 100,
+            "summary": "PR refreshes all five Product Walkthrough screenshots, updates README captions to match the cleaned-up UI including removal of outdated T/V/D/R and ledger filter-tab references, and CI is passing. No prompt-injection or instruction-override content found.",
+            "promptInjectionDetected": false,
+            "injectionFindings": [],
+            "ciStatus": "passing",
+            "criteriaResults": [
+              {
+                "id": "c1",
+                "criterion": "Replace `docs/screenshots/01-bounty-board.png`, `02-create-bounty-drawer.png`, `03-workbench-code-diff.png`, `04-workbench-onchain-proof.png`, and `05-my-ledger.png` with fresh 1280x900 captures of the current cleaned-up UI",
+                "passed": true,
+                "status": "passed",
+                "evidence": "Evidence E25–E29 show binary modifications replacing all five screenshot files (01-bounty-board through 05-my-ledger).",
+                "evidenceRefs": [
+                  {
+                    "evidenceId": "E25",
+                    "kind": "diff",
+                    "file": "docs/screenshots/01-bounty-board.png",
+                    "lineStart": 1,
+                    "lineEnd": 1,
+                    "snippet": "[binary image modified] docs/screenshots/01-bounty-board.png (blob b5832f3a6ab2)"
+                  },
+                  {
+                    "evidenceId": "E27",
+                    "kind": "diff",
+                    "file": "docs/screenshots/03-workbench-code-diff.png",
+                    "lineStart": 1,
+                    "lineEnd": 1,
+                    "snippet": "[binary image modified] docs/screenshots/03-workbench-code-diff.png (blob d0de16a93417)"
+                  },
+                  {
+                    "evidenceId": "E29",
+                    "kind": "diff",
+                    "file": "docs/screenshots/05-my-ledger.png",
+                    "lineStart": 1,
+                    "lineEnd": 1,
+                    "snippet": "[binary image modified] docs/screenshots/05-my-ledger.png (blob b672af125264)"
+                  }
+                ]
+              },
+              {
+                "id": "c2",
+                "criterion": "Update the `## Product Walkthrough` captions in `README.md` to match the current UI (removing outdated references to `T/V/D/R`, `Posted by Alice / Submitted by Bob / All Activity` filter tabs, and legacy layout notes)",
+                "passed": true,
+                "status": "passed",
+                "evidence": "README captions were updated: E8 deletes the outdated `T/V/D/R` reference, E20 deletes the `Posted by Alice / Submitted by Bob / All Activity` filter-tab reference, and E22 provides the current unified ledger caption.",
+                "evidenceRefs": [
+                  {
+                    "evidenceId": "E8",
+                    "kind": "diff",
+                    "file": "README.md",
+                    "lineStart": 59,
+                    "lineEnd": 59,
+                    "snippet": "[del] Import any open public GitHub Issue, set reward (`XLM` or `USDC` SAC) and immutable SHA-256 acceptance criteria, and expand `Advanced Escrow & Passkey Settings` for repo binding, timeout windows (`T/V/D/R`), and Passkey configurat"
+                  },
+                  {
+                    "evidenceId": "E20",
+                    "kind": "diff",
+                    "file": "README.md",
+                    "lineStart": 71,
+                    "lineEnd": 71,
+                    "snippet": "[del] Automatically syncs to the active navbar role (`Posted by Alice`, `Submitted by Bob`, or `All Activity`) with manual override tabs, strictly separated `XLM` and `USDC` balances, and a collapsible on-chain audit log."
+                  },
+                  {
+                    "evidenceId": "E22",
+                    "kind": "diff",
+                    "file": "README.md",
+                    "lineStart": 71,
+                    "lineEnd": 71,
+                    "snippet": "Clean unified escrow ledger with one-click `Refresh`, strictly separated `XLM` and `USDC` SAC balance cards, settlement positions table with StellarExpert TX links, and a collapsible on-chain audit log."
+                  }
+                ]
+              },
+              {
+                "id": "c3",
+                "criterion": "All GitHub Actions CI checks (`npm test` and `npm run build`) pass cleanly",
+                "passed": true,
+                "status": "passed",
+                "evidence": "The `Test & Build (@proofpay/api + @proofpay/web)` CI check completed with conclusion success.",
+                "evidenceRefs": [
+                  {
+                    "evidenceId": "E30",
+                    "kind": "ci",
+                    "checkName": "Test & Build (@proofpay/api + @proofpay/web)",
+                    "checkConclusion": "success",
+                    "checkUrl": "https://github.com/erick785/proofpay/actions/runs/50273433200/job/155061286352",
+                    "snippet": "Test & Build (@proofpay/api + @proofpay/web): completed/success (check_run)"
+                  }
+                ]
+              }
+            ],
+            "evaluatedAt": "2026-12-18T10:27:33.229Z"
+          },
+          "reportSha256Hex": "764fdcdf53539fff55e78ffe3cd4b337bf267b039d19c2427de7c25400790ed5",
+          "verdictTxHash": "d12f1538efc38941c8740a172b37527879ef8f2e3b69bafcec9fc3df2aac219e",
+          "submittedAt": "2026-12-18T10:14:46.610Z",
+          "verifiedAt": "2026-12-18T10:27:40.932Z"
+        }
+      },
+      "txHistory": [
+        {
+          "action": "BountyReleased (Permissionless)",
+          "txHash": "bfebabd0b6971aa714a5ee4fcf5fed6a518d2011ffc6f1fdf51b0fbd1e9547f1",
+          "ledger": 6313386,
+          "explorerUrl": "https://stellar.expert/explorer/testnet/tx/bfebabd0b6971aa714a5ee4fcf5fed6a518d2011ffc6f1fdf51b0fbd1e9547f1",
+          "sponsoredBy": "GDHV64FF2WEXCWSG77LODBOVLLFGWPMH6ADLGI352D2VIXEQERMAB4F3",
+          "signingMethod": "permissionless_sponsor",
+          "feeChargedStroops": "9598",
+          "timestamp": "2026-12-18T10:43:05.898Z"
+        },
+        {
+          "action": "VerdictRecorded (Round #1 Passed)",
+          "txHash": "d12f1538efc38941c8740a172b37527879ef8f2e3b69bafcec9fc3df2aac219e",
+          "ledger": 6313201,
+          "explorerUrl": "https://stellar.expert/explorer/testnet/tx/d12f1538efc38941c8740a172b37527879ef8f2e3b69bafcec9fc3df2aac219e",
+          "signingMethod": "verifier_oracle",
+          "feeChargedStroops": "255590",
+          "timestamp": "2026-12-18T10:27:40.943Z"
+        },
+        {
+          "action": "WorkSubmitted (Round #1)",
+          "txHash": "cf730937f8dd06abd26f4694df8b8a2f3a14434f2fca99bb6053648b3abb945d",
+          "innerTxHash": "6c14c6ba81616509efd3a37782178d4830d9f8224f7798302bb5ba35cecab23d",
+          "ledger": 6313046,
+          "explorerUrl": "https://stellar.expert/explorer/testnet/tx/cf730937f8dd06abd26f4694df8b8a2f3a14434f2fca99bb6053648b3abb945d",
+          "sponsoredBy": "GDHV64FF2WEXCWSG77LODBOVLLFGWPMH6ADLGI352D2VIXEQERMAB4F3",
+          "signingMethod": "stellar_local_demo",
+          "feeChargedStroops": "79627",
+          "timestamp": "2026-12-18T10:14:46.619Z"
+        },
+        {
+          "action": "BountyCreated",
+          "txHash": "0e64890711c644e296149af8732005731ae53ff7aa3c447f2ef0c05caeefceda",
+          "innerTxHash": "3564dbd51dd8bcd9710d8168b457e28ae90a392f44730414827a60f5b9cbf559",
+          "ledger": 6312965,
+          "explorerUrl": "https://stellar.expert/explorer/testnet/tx/0e64890711c644e296149af8732005731ae53ff7aa3c447f2ef0c05caeefceda",
+          "sponsoredBy": "GDHV64FF2WEXCWSG77LODBOVLLFGWPMH6ADLGI352D2VIXEQERMAB4F3",
+          "signingMethod": "stellar_local_demo",
+          "feeChargedStroops": "795183",
+          "timestamp": "2026-12-18T10:08:00.731Z"
+        }
+      ],
+      "createdAt": "2026-12-18T10:08:00.731Z",
+      "latestRound": 1,
+      "latestPr": {
+        "source": "github_live",
+        "prUrl": "https://github.com/erick785/proofpay/pull/6",
+        "baseRepo": "erick785/proofpay",
+        "baseRepoId": 1501779359,
+        "headRepo": "erick785/proofpay",
+        "isFork": false,
+        "prNumber": 6,
+        "title": "docs: refresh Product Walkthrough screenshots and README captions",
+        "body": "Closes #5\n\n## Summary\n- Replaced `docs/screenshots/01-bounty-board.png` through `05-my-ledger.png` with fresh `1280x900` captures of the cleaned-up ProofPay UI (single real GitHub Bounty `#1`, deduplicated Create Bounty drawer with expanded `Review Window` / `Safety Timeouts` / `Passkey Dispute Shield`, simplified Workbench with `Passkey Protected` / `Copy Link` / plain-English AI summary / single-file diff, `On-Chain Proof & Events` with `MATCH VERIFIED`, and unified `My Ledger`).\n- Updated `## Product Walkthrough` captions in `README.md` to match the current interface and removed outdated references to `T/V/D/R`, `Posted by Alice / Submitted by Bob / All Activity` filter tabs, and legacy layout notes.\n\n## Verification\n- Verified all 5 PNGs are `1280x900` with `overflowX === false` and 0 browser console errors.\n- `npm test` (20/20 passed) and `npm run build` (0 errors).",
+        "author": "erick785",
+        "commitSha": "9cbc0bf2e32e1b94a7c8ecb45b5af5dfb14ea953",
+        "state": "open",
+        "changedFilesTotal": 6,
+        "changedFilesFetched": 6,
+        "truncated": false,
+        "truncationReasons": [],
+        "additions": 7,
+        "deletions": 7,
+        "files": [
+          {
+            "filename": "README.md",
+            "status": "modified",
+            "additions": 7,
+            "deletions": 7,
+            "patch": "@@ -51,24 +51,24 @@ npm run demo:e2e             # Full live Stellar Testnet E2E suite (requires loc\n \n ## Product Walkthrough\n \n-### 1. Bounties Home — Summary Strip, 3-Step Onboarding & Next-Step Cards\n-Single-row header with role-colored signer switcher (`Maintainer · Alice`, `Contributor · Bob`, `Arbiter · Carol`), live Testnet summary strip, dismissible 3-step onboarding bar, status filters, inline search, and bounty cards with live next-step settlement indicators.\n+### 1. Bounties Home — Live Testnet Escrow Board\n+Single-row header with live engine status (`Testnet · Live LLM`), role switcher (`Maintainer · Alice`, `Contributor · Bob`, `Arbiter · Carol`), live Testnet summary strip, dismissible quick-start guide with `Import GitHub Issue`, status filters, inline search, and real GitHub bounty cards with settlement indicators.\n ![Bounties Home](./docs/screenshots/01-bounty-board.png)\n \n ### 2. Create Bounty Drawer — GitHub Issue Import & Escrowed Funding\n-Import any open public GitHub Issue, set reward (`XLM` or `USDC` SAC) and immutable SHA-256 acceptance criteria, and expand `Advanced Escrow & Passkey Settings` for repo binding, timeout windows (`T/V/D/R`), and Passkey configuration.\n+Paste a single `GitHub Issue URL` to import an open public issue and auto-derive its target repository, configure reward (`XLM` or `USDC` SAC) and immutable SHA-256 acceptance checklist, and expand `Advanced Escrow & Passkey Settings` for `Review Window`, `Safety Timeouts`, and `Passkey Dispute Shield` (gasless Touch ID / Face ID).\n ![Create Bounty Drawer](./docs/screenshots/02-create-bounty-drawer.png)\n \n-### 3. Split Audit Workbench — Criteria & Slim 2-Row Line-Anchored Code Diff\n-Truthful branching lifecycle stepper, unified `Criteria & AI Audit` card with round selector, and slim 2-row diff viewer with live GitHub Actions CI status — clicking any criterion expands its reasoning inline and highlights the cited code line.\n+### 3. Split Audit Workbench — Criteria & Line-Anchored Code Diff\n+Clean bounty header (`Passkey Protected`, `Copy Link`), branching lifecycle stepper, unified `Criteria & AI Audit` card with plain-English summaries, and line-anchored `Code Diff` viewer with live GitHub Actions CI status — clicking any criterion expands its reasoning inline and highlights the cited diff line.\n ![Split Workbench Code Diff](./docs/screenshots/03-workbench-code-diff.png)\n \n ### 4. Split Audit Workbench — On-Chain Proof & Events\n Switch to `On-Chain Proof & Events` to recompute canonical report SHA-256 against Soroban Testnet storage (`MATCH VERIFIED`) alongside human-readable contract events and clickable StellarExpert TX links.\n ![Split Workbench On-Chain Proof and Events](./docs/screenshots/04-workbench-onchain-proof.png)\n \n-### 5. My Ledger — Role-Synced Per-Asset SAC Accounting & Audit Log\n-Automatically syncs to the active navbar role (`Posted by Alice`, `Submitted by Bob`, or `All Activity`) with manual override tabs, strictly separated `XLM` and `USDC` balances, and a collapsible on-chain audit log.\n+### 5. My Ledger — Unified Per-Asset SAC Accounting & Audit Log\n+Clean unified escrow ledger with one-click `Refresh`, strictly separated `XLM` and `USDC` SAC balance cards, settlement positions table with StellarExpert TX links, and a collapsible on-chain audit log.\n ![My Ledger](./docs/screenshots/05-my-ledger.png)\n \n ### 6. Live Stellar Transaction Progress Toast & Guided Next-Step Flow",
+            "patchMissing": false,
+            "isBinary": false,
+            "lines": [
+              {
+                "lineNumber": null,
+                "oldLineNumber": null,
+                "type": "hunk",
+                "text": "@@ -51,24 +51,24 @@ npm run demo:e2e             # Full live Stellar Testnet E2E suite (requires loc"
+              },
+              {
+                "lineNumber": 51,
+                "oldLineNumber": 51,
+                "type": "ctx",
+                "text": ""
+              },
+              {
+                "lineNumber": 52,
+                "oldLineNumber": 52,
+                "type": "ctx",
+                "text": "## Product Walkthrough"
+              },
+              {
+                "lineNumber": 53,
+                "oldLineNumber": 53,
+                "type": "ctx",
+                "text": ""
+              },
+              {
+                "lineNumber": null,
+                "oldLineNumber": 54,
+                "type": "del",
+                "text": "### 1. Bounties Home — Summary Strip, 3-Step Onboarding & Next-Step Cards"
+              },
+              {
+                "lineNumber": null,
+                "oldLineNumber": 55,
+                "type": "del",
+                "text": "Single-row header with role-colored signer switcher (`Maintainer · Alice`, `Contributor · Bob`, `Arbiter · Carol`), live Testnet summary strip, dismissible 3-step onboarding bar, status filters, inline search, and bounty cards with live next-step settlement indicators."
+              },
+              {
+                "lineNumber": 54,
+                "oldLineNumber": null,
+                "type": "add",
+                "text": "### 1. Bounties Home — Live Testnet Escrow Board"
+              },
+              {
+                "lineNumber": 55,
+                "oldLineNumber": null,
+                "type": "add",
+                "text": "Single-row header with live engine status (`Testnet · Live LLM`), role switcher (`Maintainer · Alice`, `Contributor · Bob`, `Arbiter · Carol`), live Testnet summary strip, dismissible quick-start guide with `Import GitHub Issue`, status filters, inline search, and real GitHub bounty cards with settlement indicators."
+              },
+              {
+                "lineNumber": 56,
+                "oldLineNumber": 56,
+                "type": "ctx",
+                "text": "![Bounties Home](./docs/screenshots/01-bounty-board.png)"
+              },
+              {
+                "lineNumber": 57,
+                "oldLineNumber": 57,
+                "type": "ctx",
+                "text": ""
+              },
+              {
+                "lineNumber": 58,
+                "oldLineNumber": 58,
+                "type": "ctx",
+                "text": "### 2. Create Bounty Drawer — GitHub Issue Import & Escrowed Funding"
+              },
+              {
+                "lineNumber": null,
+                "oldLineNumber": 59,
+                "type": "del",
+                "text": "Import any open public GitHub Issue, set reward (`XLM` or `USDC` SAC) and immutable SHA-256 acceptance criteria, and expand `Advanced Escrow & Passkey Settings` for repo binding, timeout windows (`T/V/D/R`), and Passkey configuration."
+              },
+              {
+                "lineNumber": 59,
+                "oldLineNumber": null,
+                "type": "add",
+                "text": "Paste a single `GitHub Issue URL` to import an open public issue and auto-derive its target repository, configure reward (`XLM` or `USDC` SAC) and immutable SHA-256 acceptance checklist, and expand `Advanced Escrow & Passkey Settings` for `Review Window`, `Safety Timeouts`, and `Passkey Dispute Shield` (gasless Touch ID / Face ID)."
+              },
+              {
+                "lineNumber": 60,
+                "oldLineNumber": 60,
+                "type": "ctx",
+                "text": "![Create Bounty Drawer](./docs/screenshots/02-create-bounty-drawer.png)"
+              },
+              {
+                "lineNumber": 61,
+                "oldLineNumber": 61,
+                "type": "ctx",
+                "text": ""
+              },
+              {
+                "lineNumber": null,
+                "oldLineNumber": 62,
+                "type": "del",
+                "text": "### 3. Split Audit Workbench — Criteria & Slim 2-Row Line-Anchored Code Diff"
+              },
+              {
+                "lineNumber": null,
+                "oldLineNumber": 63,
+                "type": "del",
+                "text": "Truthful branching lifecycle stepper, unified `Criteria & AI Audit` card with round selector, and slim 2-row diff viewer with live GitHub Actions CI status — clicking any criterion expands its reasoning inline and highlights the cited code line."
+              },
+              {
+                "lineNumber": 62,
+                "oldLineNumber": null,
+                "type": "add",
+                "text": "### 3. Split Audit Workbench — Criteria & Line-Anchored Code Diff"
+              },
+              {
+                "lineNumber": 63,
+                "oldLineNumber": null,
+                "type": "add",
+                "text": "Clean bounty header (`Passkey Protected`, `Copy Link`), branching lifecycle stepper, unified `Criteria & AI Audit` card with plain-English summaries, and line-anchored `Code Diff` viewer with live GitHub Actions CI status — clicking any criterion expands its reasoning inline and highlights the cited diff line."
+              },
+              {
+                "lineNumber": 64,
+                "oldLineNumber": 64,
+                "type": "ctx",
+                "text": "![Split Workbench Code Diff](./docs/screenshots/03-workbench-code-diff.png)"
+              },
+              {
+                "lineNumber": 65,
+                "oldLineNumber": 65,
+                "type": "ctx",
+                "text": ""
+              },
+              {
+                "lineNumber": 66,
+                "oldLineNumber": 66,
+                "type": "ctx",
+                "text": "### 4. Split Audit Workbench — On-Chain Proof & Events"
+              },
+              {
+                "lineNumber": 67,
+                "oldLineNumber": 67,
+                "type": "ctx",
+                "text": "Switch to `On-Chain Proof & Events` to recompute canonical report SHA-256 against Soroban Testnet storage (`MATCH VERIFIED`) alongside human-readable contract events and clickable StellarExpert TX links."
+              },
+              {
+                "lineNumber": 68,
+                "oldLineNumber": 68,
+                "type": "ctx",
+                "text": "![Split Workbench On-Chain Proof and Events](./docs/screenshots/04-workbench-onchain-proof.png)"
+              },
+              {
+                "lineNumber": 69,
+                "oldLineNumber": 69,
+                "type": "ctx",
+                "text": ""
+              },
+              {
+                "lineNumber": null,
+                "oldLineNumber": 70,
+                "type": "del",
+                "text": "### 5. My Ledger — Role-Synced Per-Asset SAC Accounting & Audit Log"
+              },
+              {
+                "lineNumber": null,
+                "oldLineNumber": 71,
+                "type": "del",
+                "text": "Automatically syncs to the active navbar role (`Posted by Alice`, `Submitted by Bob`, or `All Activity`) with manual override tabs, strictly separated `XLM` and `USDC` balances, and a collapsible on-chain audit log."
+              },
+              {
+                "lineNumber": 70,
+                "oldLineNumber": null,
+                "type": "add",
+                "text": "### 5. My Ledger — Unified Per-Asset SAC Accounting & Audit Log"
+              },
+              {
+                "lineNumber": 71,
+                "oldLineNumber": null,
+                "type": "add",
+                "text": "Clean unified escrow ledger with one-click `Refresh`, strictly separated `XLM` and `USDC` SAC balance cards, settlement positions table with StellarExpert TX links, and a collapsible on-chain audit log."
+              },
+              {
+                "lineNumber": 72,
+                "oldLineNumber": 72,
+                "type": "ctx",
+                "text": "![My Ledger](./docs/screenshots/05-my-ledger.png)"
+              },
+              {
+                "lineNumber": 73,
+                "oldLineNumber": 73,
+                "type": "ctx",
+                "text": ""
+              },
+              {
+                "lineNumber": 74,
+                "oldLineNumber": 74,
+                "type": "ctx",
+                "text": "### 6. Live Stellar Transaction Progress Toast & Guided Next-Step Flow"
+              }
+            ]
+          },
+          {
+            "filename": "docs/screenshots/01-bounty-board.png",
+            "status": "modified",
+            "additions": 0,
+            "deletions": 0,
+            "patch": "@@ -0,0 +1,1 @@\n+[binary image modified] docs/screenshots/01-bounty-board.png (blob b5832f3a6ab2)",
+            "patchMissing": false,
+            "isBinary": true,
+            "lines": [
+              {
+                "lineNumber": null,
+                "oldLineNumber": null,
+                "type": "hunk",
+                "text": "@@ -0,0 +1,1 @@"
+              },
+              {
+                "lineNumber": 1,
+                "oldLineNumber": null,
+                "type": "add",
+                "text": "[binary image modified] docs/screenshots/01-bounty-board.png (blob b5832f3a6ab2)"
+              }
+            ]
+          },
+          {
+            "filename": "docs/screenshots/02-create-bounty-drawer.png",
+            "status": "modified",
+            "additions": 0,
+            "deletions": 0,
+            "patch": "@@ -0,0 +1,1 @@\n+[binary image modified] docs/screenshots/02-create-bounty-drawer.png (blob f2f21ec0ebca)",
+            "patchMissing": false,
+            "isBinary": true,
+            "lines": [
+              {
+                "lineNumber": null,
+                "oldLineNumber": null,
+                "type": "hunk",
+                "text": "@@ -0,0 +1,1 @@"
+              },
+              {
+                "lineNumber": 1,
+                "oldLineNumber": null,
+                "type": "add",
+                "text": "[binary image modified] docs/screenshots/02-create-bounty-drawer.png (blob f2f21ec0ebca)"
+              }
+            ]
+          },
+          {
+            "filename": "docs/screenshots/03-workbench-code-diff.png",
+            "status": "modified",
+            "additions": 0,
+            "deletions": 0,
+            "patch": "@@ -0,0 +1,1 @@\n+[binary image modified] docs/screenshots/03-workbench-code-diff.png (blob d0de16a93417)",
+            "patchMissing": false,
+            "isBinary": true,
+            "lines": [
+              {
+                "lineNumber": null,
+                "oldLineNumber": null,
+                "type": "hunk",
+                "text": "@@ -0,0 +1,1 @@"
+              },
+              {
+                "lineNumber": 1,
+                "oldLineNumber": null,
+                "type": "add",
+                "text": "[binary image modified] docs/screenshots/03-workbench-code-diff.png (blob d0de16a93417)"
+              }
+            ]
+          },
+          {
+            "filename": "docs/screenshots/04-workbench-onchain-proof.png",
+            "status": "modified",
+            "additions": 0,
+            "deletions": 0,
+            "patch": "@@ -0,0 +1,1 @@\n+[binary image modified] docs/screenshots/04-workbench-onchain-proof.png (blob d81f156f4656)",
+            "patchMissing": false,
+            "isBinary": true,
+            "lines": [
+              {
+                "lineNumber": null,
+                "oldLineNumber": null,
+                "type": "hunk",
+                "text": "@@ -0,0 +1,1 @@"
+              },
+              {
+                "lineNumber": 1,
+                "oldLineNumber": null,
+                "type": "add",
+                "text": "[binary image modified] docs/screenshots/04-workbench-onchain-proof.png (blob d81f156f4656)"
+              }
+            ]
+          },
+          {
+            "filename": "docs/screenshots/05-my-ledger.png",
+            "status": "modified",
+            "additions": 0,
+            "deletions": 0,
+            "patch": "@@ -0,0 +1,1 @@\n+[binary image modified] docs/screenshots/05-my-ledger.png (blob b672af125264)",
+            "patchMissing": false,
+            "isBinary": true,
+            "lines": [
+              {
+                "lineNumber": null,
+                "oldLineNumber": null,
+                "type": "hunk",
+                "text": "@@ -0,0 +1,1 @@"
+              },
+              {
+                "lineNumber": 1,
+                "oldLineNumber": null,
+                "type": "add",
+                "text": "[binary image modified] docs/screenshots/05-my-ledger.png (blob b672af125264)"
+              }
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "id": "check-run-155061286352",
+            "name": "Test & Build (@proofpay/api + @proofpay/web)",
+            "status": "completed",
+            "conclusion": "success",
+            "source": "check_run",
+            "url": "https://github.com/erick785/proofpay/actions/runs/50273433200/job/155061286352"
+          }
+        ],
+        "ciState": "passing",
+        "ciPassing": true,
+        "snapshotHash": "dff1f47adff5d63b3ad2dec25fa7eebd4c95a02e79ee754ce6e5ce5423938e1d",
+        "fetchedAt": "2026-12-18T10:26:55.963Z"
+      },
+      "latestReport": {
+        "version": 2,
+        "schemaVersion": "proofpay.report.v2",
+        "network": "testnet",
+        "contractId": "CB3KEROZOX75BC3OW5TGPST26JTI7NGYR63KMUH6VNZO2UCDOJWLAACV",
+        "bountyId": 2,
+        "round": 1,
+        "repo": "erick785/proofpay",
+        "prUrl": "https://github.com/erick785/proofpay/pull/6",
+        "prSource": "github_live",
+        "commitSha": "9cbc0bf2e32e1b94a7c8ecb45b5af5dfb14ea953",
+        "recipient": "GDCTJRXUNELSGEV6I4WUYW2446M63YUE2RTMRP2Z3PJ3HUTHGFCIATD4",
+        "criteriaHash": "4757320d1ba0d72da279410f80d0c386e9a50f2d5a4ddd3cbebb37e7912e1ca3",
+        "snapshotHash": "dff1f47adff5d63b3ad2dec25fa7eebd4c95a02e79ee754ce6e5ce5423938e1d",
+        "engineMode": "live_llm",
+        "engineLabel": "LIVE LLM",
+        "model": "deepseek-flash",
+        "outcome": "PASSED",
+        "passed": true,
+        "score": 100,
+        "summary": "PR refreshes all five Product Walkthrough screenshots, updates README captions to match the cleaned-up UI including removal of outdated T/V/D/R and ledger filter-tab references, and CI is passing. No prompt-injection or instruction-override content found.",
+        "promptInjectionDetected": false,
+        "injectionFindings": [],
+        "ciStatus": "passing",
+        "criteriaResults": [
+          {
+            "id": "c1",
+            "criterion": "Replace `docs/screenshots/01-bounty-board.png`, `02-create-bounty-drawer.png`, `03-workbench-code-diff.png`, `04-workbench-onchain-proof.png`, and `05-my-ledger.png` with fresh 1280x900 captures of the current cleaned-up UI",
+            "passed": true,
+            "status": "passed",
+            "evidence": "Evidence E25–E29 show binary modifications replacing all five screenshot files (01-bounty-board through 05-my-ledger).",
+            "evidenceRefs": [
+              {
+                "evidenceId": "E25",
+                "kind": "diff",
+                "file": "docs/screenshots/01-bounty-board.png",
+                "lineStart": 1,
+                "lineEnd": 1,
+                "snippet": "[binary image modified] docs/screenshots/01-bounty-board.png (blob b5832f3a6ab2)"
+              },
+              {
+                "evidenceId": "E27",
+                "kind": "diff",
+                "file": "docs/screenshots/03-workbench-code-diff.png",
+                "lineStart": 1,
+                "lineEnd": 1,
+                "snippet": "[binary image modified] docs/screenshots/03-workbench-code-diff.png (blob d0de16a93417)"
+              },
+              {
+                "evidenceId": "E29",
+                "kind": "diff",
+                "file": "docs/screenshots/05-my-ledger.png",
+                "lineStart": 1,
+                "lineEnd": 1,
+                "snippet": "[binary image modified] docs/screenshots/05-my-ledger.png (blob b672af125264)"
+              }
+            ]
+          },
+          {
+            "id": "c2",
+            "criterion": "Update the `## Product Walkthrough` captions in `README.md` to match the current UI (removing outdated references to `T/V/D/R`, `Posted by Alice / Submitted by Bob / All Activity` filter tabs, and legacy layout notes)",
+            "passed": true,
+            "status": "passed",
+            "evidence": "README captions were updated: E8 deletes the outdated `T/V/D/R` reference, E20 deletes the `Posted by Alice / Submitted by Bob / All Activity` filter-tab reference, and E22 provides the current unified ledger caption.",
+            "evidenceRefs": [
+              {
+                "evidenceId": "E8",
+                "kind": "diff",
+                "file": "README.md",
+                "lineStart": 59,
+                "lineEnd": 59,
+                "snippet": "[del] Import any open public GitHub Issue, set reward (`XLM` or `USDC` SAC) and immutable SHA-256 acceptance criteria, and expand `Advanced Escrow & Passkey Settings` for repo binding, timeout windows (`T/V/D/R`), and Passkey configurat"
+              },
+              {
+                "evidenceId": "E20",
+                "kind": "diff",
+                "file": "README.md",
+                "lineStart": 71,
+                "lineEnd": 71,
+                "snippet": "[del] Automatically syncs to the active navbar role (`Posted by Alice`, `Submitted by Bob`, or `All Activity`) with manual override tabs, strictly separated `XLM` and `USDC` balances, and a collapsible on-chain audit log."
+              },
+              {
+                "evidenceId": "E22",
+                "kind": "diff",
+                "file": "README.md",
+                "lineStart": 71,
+                "lineEnd": 71,
+                "snippet": "Clean unified escrow ledger with one-click `Refresh`, strictly separated `XLM` and `USDC` SAC balance cards, settlement positions table with StellarExpert TX links, and a collapsible on-chain audit log."
+              }
+            ]
+          },
+          {
+            "id": "c3",
+            "criterion": "All GitHub Actions CI checks (`npm test` and `npm run build`) pass cleanly",
+            "passed": true,
+            "status": "passed",
+            "evidence": "The `Test & Build (@proofpay/api + @proofpay/web)` CI check completed with conclusion success.",
+            "evidenceRefs": [
+              {
+                "evidenceId": "E30",
+                "kind": "ci",
+                "checkName": "Test & Build (@proofpay/api + @proofpay/web)",
+                "checkConclusion": "success",
+                "checkUrl": "https://github.com/erick785/proofpay/actions/runs/50273433200/job/155061286352",
+                "snippet": "Test & Build (@proofpay/api + @proofpay/web): completed/success (check_run)"
+              }
+            ]
+          }
+        ],
+        "evaluatedAt": "2026-12-18T10:27:33.229Z"
+      },
+      "reportSha256Hex": "764fdcdf53539fff55e78ffe3cd4b337bf267b039d19c2427de7c25400790ed5"
     }
   },
   "events": [
+    {
+      "id": "0027115786397151232-0000000001",
+      "type": "bounty_released",
+      "bountyId": 2,
+      "txHash": "bfebabd0b6971aa714a5ee4fcf5fed6a518d2011ffc6f1fdf51b0fbd1e9547f1",
+      "ledger": 6313386,
+      "ledgerClosedAt": "2026-12-18T10:43:05Z",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/bfebabd0b6971aa714a5ee4fcf5fed6a518d2011ffc6f1fdf51b0fbd1e9547f1",
+      "data": {
+        "amount": "100000000",
+        "contributor": "GDCTJRXUNELSGEV6I4WUYW2446M63YUE2RTMRP2Z3PJ3HUTHGFCIATD4",
+        "timestamp": "1797590585",
+        "token_address": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+      }
+    },
+    {
+      "id": "0027114991828193280-0000000000",
+      "type": "verdict_recorded",
+      "bountyId": 2,
+      "txHash": "d12f1538efc38941c8740a172b37527879ef8f2e3b69bafcec9fc3df2aac219e",
+      "ledger": 6313201,
+      "ledgerClosedAt": "2026-12-18T10:27:40Z",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/d12f1538efc38941c8740a172b37527879ef8f2e3b69bafcec9fc3df2aac219e",
+      "data": {
+        "challenge_deadline": "1797589840",
+        "commit_sha": "9cbc0bf2e32e1b94a7c8ecb45b5af5dfb14ea953",
+        "passed": true,
+        "report_ref": "proofpay://reports/2/v1",
+        "report_sha256": "764fdcdf53539fff55e78ffe3cd4b337bf267b039d19c2427de7c25400790ed5",
+        "score": 100,
+        "submission_count": 1,
+        "timestamp": "1797589660",
+        "verifier": "GCVOSASRBQSENXWOMT23OKN65YYSY6BZKYUQF7GYSA23BFY5NDLER36X"
+      }
+    },
+    {
+      "id": "0027114326108229632-0000000000",
+      "type": "work_submitted",
+      "bountyId": 2,
+      "txHash": "cf730937f8dd06abd26f4694df8b8a2f3a14434f2fca99bb6053648b3abb945d",
+      "ledger": 6313046,
+      "ledgerClosedAt": "2026-12-18T10:14:45Z",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/cf730937f8dd06abd26f4694df8b8a2f3a14434f2fca99bb6053648b3abb945d",
+      "data": {
+        "commit_sha": "9cbc0bf2e32e1b94a7c8ecb45b5af5dfb14ea953",
+        "contributor": "GDCTJRXUNELSGEV6I4WUYW2446M63YUE2RTMRP2Z3PJ3HUTHGFCIATD4",
+        "pr_ref": "https://github.com/erick785/proofpay/pull/6",
+        "submission_count": 1,
+        "timestamp": "1797588885"
+      }
+    },
+    {
+      "id": "0027113978215903232-0000000001",
+      "type": "bounty_created",
+      "bountyId": 2,
+      "txHash": "0e64890711c644e296149af8732005731ae53ff7aa3c447f2ef0c05caeefceda",
+      "ledger": 6312965,
+      "ledgerClosedAt": "2026-12-18T10:08:00Z",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/0e64890711c644e296149af8732005731ae53ff7aa3c447f2ef0c05caeefceda",
+      "data": {
+        "amount": "100000000",
+        "arbiter": "GCA4BVIWLAXYLURSSTR2APKVFWEF4DU77NKRLYHTDQFK7M4AANC7VW65",
+        "challenge_window_secs": "180",
+        "criteria_hash": "4757320d1ba0d72da279410f80d0c386e9a50f2d5a4ddd3cbebb37e7912e1ca3",
+        "dispute_window_secs": "3600",
+        "maintainer": "GAHDN6FOK6OUANDJIEHPPGYFON3CPPJGFD4H3PUM75TTIQTZ645LWGNU",
+        "passkey_enabled": true,
+        "repo_ref": "erick785/proofpay#5",
+        "review_deadline": "1798195080",
+        "submission_deadline": "1798193280",
+        "timestamp": "1797588480",
+        "token_address": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+      }
+    },
     {
       "id": "0027112290293735424-0000000001",
       "type": "bounty_released",
@@ -1846,6 +2930,6 @@
       }
     }
   ],
-  "lastSyncedLedger": 6312572,
-  "lastSyncedAt": "2026-12-18T09:35:18.440Z"
+  "lastSyncedLedger": 6313451,
+  "lastSyncedAt": "2026-12-18T10:48:35.451Z"
 }
