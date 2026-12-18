@@ -51,24 +51,24 @@ npm run demo:e2e             # Full live Stellar Testnet E2E suite (requires loc
 
 ## Product Walkthrough
 
-### 1. Bounties Home — Summary Strip, 3-Step Onboarding & Next-Step Cards
-Single-row header with role-colored signer switcher (`Maintainer · Alice`, `Contributor · Bob`, `Arbiter · Carol`), live Testnet summary strip, dismissible 3-step onboarding bar, status filters, inline search, and bounty cards with live next-step settlement indicators.
+### 1. Bounties Home — Live Testnet Escrow Board
+Single-row header with live engine status (`Testnet · Live LLM`), role switcher (`Maintainer · Alice`, `Contributor · Bob`, `Arbiter · Carol`), live Testnet summary strip, dismissible quick-start guide with `Import GitHub Issue`, status filters, inline search, and real GitHub bounty cards with settlement indicators.
 ![Bounties Home](./docs/screenshots/01-bounty-board.png)
 
 ### 2. Create Bounty Drawer — GitHub Issue Import & Escrowed Funding
-Import any open public GitHub Issue, set reward (`XLM` or `USDC` SAC) and immutable SHA-256 acceptance criteria, and expand `Advanced Escrow & Passkey Settings` for repo binding, timeout windows (`T/V/D/R`), and Passkey configuration.
+Paste a single `GitHub Issue URL` to import an open public issue and auto-derive its target repository, configure reward (`XLM` or `USDC` SAC) and immutable SHA-256 acceptance checklist, and expand `Advanced Escrow & Passkey Settings` for `Review Window`, `Safety Timeouts`, and `Passkey Dispute Shield` (gasless Touch ID / Face ID).
 ![Create Bounty Drawer](./docs/screenshots/02-create-bounty-drawer.png)
 
-### 3. Split Audit Workbench — Criteria & Slim 2-Row Line-Anchored Code Diff
-Truthful branching lifecycle stepper, unified `Criteria & AI Audit` card with round selector, and slim 2-row diff viewer with live GitHub Actions CI status — clicking any criterion expands its reasoning inline and highlights the cited code line.
+### 3. Split Audit Workbench — Criteria & Line-Anchored Code Diff
+Clean bounty header (`Passkey Protected`, `Copy Link`), branching lifecycle stepper, unified `Criteria & AI Audit` card with plain-English summaries, and line-anchored `Code Diff` viewer with live GitHub Actions CI status — clicking any criterion expands its reasoning inline and highlights the cited diff line.
 ![Split Workbench Code Diff](./docs/screenshots/03-workbench-code-diff.png)
 
 ### 4. Split Audit Workbench — On-Chain Proof & Events
 Switch to `On-Chain Proof & Events` to recompute canonical report SHA-256 against Soroban Testnet storage (`MATCH VERIFIED`) alongside human-readable contract events and clickable StellarExpert TX links.
 ![Split Workbench On-Chain Proof and Events](./docs/screenshots/04-workbench-onchain-proof.png)
 
-### 5. My Ledger — Role-Synced Per-Asset SAC Accounting & Audit Log
-Automatically syncs to the active navbar role (`Posted by Alice`, `Submitted by Bob`, or `All Activity`) with manual override tabs, strictly separated `XLM` and `USDC` balances, and a collapsible on-chain audit log.
+### 5. My Ledger — Unified Per-Asset SAC Accounting & Audit Log
+Clean unified escrow ledger with one-click `Refresh`, strictly separated `XLM` and `USDC` SAC balance cards, settlement positions table with StellarExpert TX links, and a collapsible on-chain audit log.
 ![My Ledger](./docs/screenshots/05-my-ledger.png)
 
 ### 6. Live Stellar Transaction Progress Toast & Guided Next-Step Flow
