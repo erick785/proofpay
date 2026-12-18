@@ -59,12 +59,53 @@ export const DiffViewer: React.FC<DiffViewerProps> = ({
       ? pr.checks.map((ck) => `${ck.name}: ${ck.conclusion}`).join('\n')
       : `CI Status: ${pr.ciState.toUpperCase()} (auto-pass disabled without passing checks)`;
 
+  const ciBadge = (
+    <span
+      title={ciTooltip}
+      className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold ring-1 ${
+        allChecksPassed
+          ? 'bg-emerald-500/15 text-emerald-300 ring-emerald-400/35'
+          : hasFailingCheck
+            ? 'bg-rose-500/15 text-rose-200 ring-rose-400/35'
+            : 'bg-amber-500/15 text-amber-200 ring-amber-400/35'
+      }`}
+    >
+      {allChecksPassed ? (
+        <>
+          <CheckCircle2 className="h-3 w-3" />
+          {passedChecks}/{totalChecks} CI Passed
+        </>
+      ) : hasFailingCheck ? (
+        <>
+          <XCircle className="h-3 w-3" />
+          {failedChecks.length}/{totalChecks} CI Failed
+        </>
+      ) : totalChecks > 0 ? (
+        <>
+          <Clock className="h-3 w-3" />
+          {pendingChecks.length}/{totalChecks} CI Pending
+        </>
+      ) : (
+        <>
+          <Clock className="h-3 w-3" />
+          CI: {pr.ciState.toUpperCase()}
+        </>
+      )}
+    </span>
+  );
+
+  const hasMultipleFiles = pr.files.length > 1;
+
   return (
     <div className="overflow-hidden rounded-2xl border border-violet-400/25 bg-[#05040D] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-      {/* Slim 2-Row PR & File Header */}
+      {/* Slim PR & File Header */}
       <div className="border-b border-white/[0.08] bg-[#0D0B1C]/95">
         {/* Row 1: PR badge + title + diff delta + source/commit link */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] px-3.5 py-2">
+        <div
+          className={`flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 ${
+            hasMultipleFiles || !activeFile ? 'border-b border-white/[0.07]' : ''
+          }`}
+        >
           <div className="flex min-w-0 flex-1 items-center gap-2">
             <FileCode2 className="h-3.5 w-3.5 shrink-0 text-violet-300" />
             <span className="shrink-0 font-mono text-[11px] font-bold text-white">
@@ -100,67 +141,40 @@ export const DiffViewer: React.FC<DiffViewerProps> = ({
           </div>
         </div>
 
-        {/* Row 2: File Tabs (left) + Single Compact CI Pill (right) */}
-        <div className="flex flex-wrap items-center justify-between gap-2 bg-[#090715] px-3 py-1.5">
-          <div className="flex flex-wrap items-center gap-1">
-            {pr.files.map((f) => {
-              const active = f.filename === activeFile?.filename;
-              const base = f.filename.split('/').pop() || f.filename;
-              const duplicateBase =
-                pr.files.filter((x) => (x.filename.split('/').pop() || x.filename) === base)
-                  .length > 1;
-              const shortLabel = duplicateBase ? f.filename.split('/').slice(-2).join('/') : base;
-              return (
-                <button
-                  key={f.filename}
-                  type="button"
-                  title={f.filename}
-                  onClick={() => setSelectedFile(f.filename)}
-                  className={`shrink-0 rounded-md px-2 py-0.5 font-mono text-[11px] transition ${
-                    active
-                      ? 'orbital-dock-active font-semibold text-white'
-                      : 'border border-transparent text-slate-400 hover:bg-white/[0.06] hover:text-slate-200'
-                  }`}
-                >
-                  {shortLabel} <span className="text-emerald-300">+{f.additions}</span>
-                </button>
-              );
-            })}
-          </div>
+        {/* Row 2: Multi-file picker tabs + CI Pill (hidden when PR has <= 1 file) */}
+        {hasMultipleFiles ? (
+          <div className="flex flex-wrap items-center justify-between gap-2 bg-[#090715] px-3 py-1.5">
+            <div className="flex flex-wrap items-center gap-1">
+              {pr.files.map((f) => {
+                const active = f.filename === activeFile?.filename;
+                const base = f.filename.split('/').pop() || f.filename;
+                const duplicateBase =
+                  pr.files.filter((x) => (x.filename.split('/').pop() || x.filename) === base)
+                    .length > 1;
+                const shortLabel = duplicateBase ? f.filename.split('/').slice(-2).join('/') : base;
+                return (
+                  <button
+                    key={f.filename}
+                    type="button"
+                    title={f.filename}
+                    onClick={() => setSelectedFile(f.filename)}
+                    className={`shrink-0 rounded-md px-2 py-0.5 font-mono text-[11px] transition ${
+                      active
+                        ? 'orbital-dock-active font-semibold text-white'
+                        : 'border border-transparent text-slate-400 hover:bg-white/[0.06] hover:text-slate-200'
+                    }`}
+                  >
+                    {shortLabel} <span className="text-emerald-300">+{f.additions}</span>
+                  </button>
+                );
+              })}
+            </div>
 
-          <span
-            title={ciTooltip}
-            className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold ring-1 ${
-              allChecksPassed
-                ? 'bg-emerald-500/15 text-emerald-300 ring-emerald-400/35'
-                : hasFailingCheck
-                  ? 'bg-rose-500/15 text-rose-200 ring-rose-400/35'
-                  : 'bg-amber-500/15 text-amber-200 ring-amber-400/35'
-            }`}
-          >
-            {allChecksPassed ? (
-              <>
-                <CheckCircle2 className="h-3 w-3" />
-                {passedChecks}/{totalChecks} CI Passed
-              </>
-            ) : hasFailingCheck ? (
-              <>
-                <XCircle className="h-3 w-3" />
-                {failedChecks.length}/{totalChecks} CI Failed
-              </>
-            ) : totalChecks > 0 ? (
-              <>
-                <Clock className="h-3 w-3" />
-                {pendingChecks.length}/{totalChecks} CI Pending
-              </>
-            ) : (
-              <>
-                <Clock className="h-3 w-3" />
-                CI: {pr.ciState.toUpperCase()}
-              </>
-            )}
-          </span>
-        </div>
+            {ciBadge}
+          </div>
+        ) : !activeFile ? (
+          <div className="flex items-center justify-end bg-[#090715] px-3 py-1.5">{ciBadge}</div>
+        ) : null}
 
         {/* Expand failing CI checks ONLY when any check failed */}
         {hasFailingCheck && (
@@ -185,14 +199,17 @@ export const DiffViewer: React.FC<DiffViewerProps> = ({
         )}
       </div>
 
-      {/* Active File Full Path Bar */}
+      {/* Active File Full Path Bar (carries CI badge inline for single-file PRs) */}
       {activeFile && (
-        <div className="flex items-center justify-between border-b border-white/[0.06] bg-[#070512] px-3.5 py-1 font-mono text-[11px] text-slate-400">
+        <div className="flex items-center justify-between gap-2 border-b border-white/[0.06] bg-[#070512] px-3.5 py-1.5 font-mono text-[11px] text-slate-400">
           <span className="truncate text-slate-300">{activeFile.filename}</span>
-          <span className="shrink-0 text-[10px]">
-            <span className="text-emerald-400">+{activeFile.additions}</span>{' '}
-            <span className="text-rose-400">-{activeFile.deletions}</span>
-          </span>
+          <div className="flex shrink-0 items-center gap-2.5">
+            <span className="text-[10px]">
+              <span className="text-emerald-400">+{activeFile.additions}</span>{' '}
+              <span className="text-rose-400">-{activeFile.deletions}</span>
+            </span>
+            {!hasMultipleFiles && ciBadge}
+          </div>
         </div>
       )}
 

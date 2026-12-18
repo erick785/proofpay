@@ -7,32 +7,19 @@ import { EventAuditTrail } from './EventAuditTrail';
 
 interface LedgerViewProps {
   health: HealthData | null;
-  role: RoleId;
+  role?: RoleId;
   onOpenBounty: (bountyId: number) => void;
 }
 
-function roleToLedgerFilter(role: RoleId): 'all' | 'maintainer' | 'contributor' {
-  if (role === 'maintainer') return 'maintainer';
-  if (role === 'contributor') return 'contributor';
-  return 'all';
-}
-
-export const LedgerView: React.FC<LedgerViewProps> = ({ health, role, onOpenBounty }) => {
-  const [filter, setFilter] = useState<'all' | 'maintainer' | 'contributor'>(() =>
-    roleToLedgerFilter(role)
-  );
+export const LedgerView: React.FC<LedgerViewProps> = ({ health, onOpenBounty }) => {
   const [ledger, setLedger] = useState<LedgerData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    setFilter(roleToLedgerFilter(role));
-  }, [role]);
-
-  const load = async (targetFilter = filter) => {
+  const load = async () => {
     setLoading(true);
     try {
-      const data = await api.getLedger(targetFilter);
+      const data = await api.getLedger('all');
       setLedger(data);
       setError(null);
     } catch (err) {
@@ -43,8 +30,8 @@ export const LedgerView: React.FC<LedgerViewProps> = ({ health, role, onOpenBoun
   };
 
   useEffect(() => {
-    load(filter);
-  }, [filter]);
+    load();
+  }, []);
 
   const bountyTokenMap = useMemo(() => {
     const map: Record<number, string> = {};
@@ -77,29 +64,9 @@ export const LedgerView: React.FC<LedgerViewProps> = ({ health, role, onOpenBoun
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1 backdrop-blur-md">
-            {[
-              { id: 'all' as const, label: 'All Activity' },
-              { id: 'maintainer' as const, label: 'Posted by Alice' },
-              { id: 'contributor' as const, label: 'Submitted by Bob' },
-            ].map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setFilter(t.id)}
-                className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
-                  filter === t.id
-                    ? 'orbital-dock-active text-white'
-                    : 'border border-transparent text-slate-400 hover:bg-white/[0.06] hover:text-slate-100'
-                }`}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
           <button
             type="button"
-            onClick={() => load(filter)}
+            onClick={() => load()}
             disabled={loading}
             className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-white/[0.08] hover:text-white"
           >
@@ -268,7 +235,7 @@ export const LedgerView: React.FC<LedgerViewProps> = ({ health, role, onOpenBoun
           loading={loading}
           lastSyncedLedger={ledger?.lastSyncedLedger}
           retentionGapDetected={ledger?.retentionGapDetected}
-          onRefresh={() => load(filter)}
+          onRefresh={() => load()}
           title="On-Chain Audit Log"
           initialVisibleCount={5}
         />

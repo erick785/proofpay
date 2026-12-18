@@ -54,6 +54,23 @@ interface BountyDetailProps {
   onRefreshGlobal: () => void;
 }
 
+function cleanHeroDescription(raw: string): string {
+  if (!raw) return '';
+  let text = raw
+    // Strip trailing "## Acceptance Criteria" / "### Acceptance Criteria" section and everything after
+    .replace(/\n*\s*#{1,6}\s*acceptance\s+criteria\b[\s\S]*$/i, '')
+    // Strip any standalone trailing markdown task-list checklist lines ("- [x] ..." / "- [ ] ..." / "* [ ] ...")
+    .replace(/(?:\r?\n\s*[-*]\s+\[[ xX]\]\s+.*)+$/g, '')
+    // Clean inline markdown backticks cleanly for plain summary display
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  if (!text) {
+    text = raw.replace(/`([^`]+)`/g, '$1').trim();
+  }
+  return text;
+}
+
 export const BountyDetail: React.FC<BountyDetailProps> = ({
   bountyId,
   health,
@@ -539,7 +556,7 @@ export const BountyDetail: React.FC<BountyDetailProps> = ({
             className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-slate-300 backdrop-blur-md transition hover:border-violet-400/40 hover:bg-white/[0.08] hover:text-white"
           >
             <Copy className="h-3 w-3" />
-            {copiedLink ? 'Link Copied' : `Share ?bounty=${bounty.id}`}
+            {copiedLink ? 'Copied ✓' : 'Copy Link'}
           </button>
         </div>
       </div>
@@ -570,18 +587,19 @@ export const BountyDetail: React.FC<BountyDetailProps> = ({
               </span>
               {bounty.passkeyEnabled && (
                 <span
-                  title={`Passkey bound · nonce ${bounty.passkeyNonce}`}
+                  title={`Passkey protected${bounty.passkeyFingerprint ? ` · key ${bounty.passkeyFingerprint.slice(0, 8)}` : ''} · nonce ${bounty.passkeyNonce}`}
                   className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300 ring-1 ring-emerald-400/35"
                 >
                   <Fingerprint className="h-3 w-3" />
-                  Passkey Bound
-                  {bounty.passkeyFingerprint ? ` (${bounty.passkeyFingerprint.slice(0, 8)})` : ''}
+                  Passkey Protected
                 </span>
               )}
               <span className="font-mono text-[11px] text-slate-400">{bounty.repoRef}</span>
             </div>
             <h1 className="text-lg font-extrabold tracking-tight text-white">{bounty.title}</h1>
-            <p className="max-w-3xl text-xs leading-relaxed text-slate-300">{bounty.description}</p>
+            <p className="max-w-3xl text-xs leading-relaxed text-slate-300">
+              {cleanHeroDescription(bounty.description)}
+            </p>
           </div>
 
           <div className="shrink-0 rounded-xl border border-violet-400/30 bg-[#070513]/90 px-4 py-2 text-right shadow-[0_0_24px_-10px_rgba(139,92,246,0.5)]">

@@ -32,6 +32,19 @@ function shortFile(file?: string): string {
 }
 
 /**
+ * Display-only sanitizer that strips internal evidence catalog IDs such as
+ * "(E2)", "(E9–E26)", "(deleted lines E9–E26)", or "(E67, E71, E76)" so AI
+ * summaries read like natural English without mutating stored report JSON.
+ */
+function cleanAuditText(text: string): string {
+  return text
+    .replace(/\s*\((?:[^()]*?\b)?E\d+(?:(?:\s*[,–—-]\s*|\s+and\s+)E?\d+)*\)/g, '')
+    .replace(/\s+([.,;:])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+/**
  * Unified Criteria & AI Audit interactive card in dark orbital glass.
  * Clicking a criterion expands its detailed audit reasoning inline AND highlights
  * the exact cited line in the right-hand Code Diff pane.
@@ -156,7 +169,7 @@ export const AiReportCard: React.FC<AiReportCardProps> = ({
                   Held in Needs Review — Zero Auto-Release
                 </div>
                 <p className="mt-0.5 text-amber-100/85">
-                  {report.fallbackReason || report.summary}
+                  {report.fallbackReason || cleanAuditText(report.summary)}
                 </p>
               </div>
             </div>
@@ -297,7 +310,7 @@ export const AiReportCard: React.FC<AiReportCardProps> = ({
                     <div className="border-t border-violet-400/20 px-3.5 py-2.5 pl-10 text-xs leading-relaxed text-slate-300">
                       {evalItem ? (
                         <>
-                          <p>{evalItem.evidence}</p>
+                          <p>{cleanAuditText(evalItem.evidence)}</p>
                           {firstDiff && (
                             <p className="mt-1 font-mono text-[10px] text-sky-300">
                               Highlighted in Code Diff → {firstDiff.file}:{firstDiff.lineStart}
@@ -320,7 +333,7 @@ export const AiReportCard: React.FC<AiReportCardProps> = ({
 
         {report && (
           <p className="rounded-xl border border-white/[0.07] bg-white/[0.03] px-3 py-2 text-[11px] leading-relaxed text-slate-300">
-            {report.summary}
+            {cleanAuditText(report.summary)}
           </p>
         )}
       </div>
