@@ -87,6 +87,17 @@ function requireRole(allowed: Array<'maintainer' | 'contributor' | 'arbiter'>) {
 
 const stellar = new StellarEscrowClient();
 const store = new LocalStore(stellar.manifest?.contractId || 'undeployed');
+const SERVER_STARTED_AT_MS = Date.now();
+
+export function buildRuntimeMeta(startedAtMs: number, nowMs = Date.now()): {
+  apiVersion: string;
+  uptimeSecs: number;
+} {
+  return {
+    apiVersion: '1.0.0',
+    uptimeSecs: Math.max(0, Math.floor((nowMs - startedAtMs) / 1000)),
+  };
+}
 
 function parsePositiveInt(raw: unknown): number | null {
   const n = Number(raw);
@@ -256,6 +267,7 @@ app.get('/api/health', async (_req, res) => {
 
     res.json({
       ok: true,
+      ...buildRuntimeMeta(SERVER_STARTED_AT_MS),
       contractVersion: stellar.manifest?.contractVersion || '1.0.0',
       network: stellar.manifest?.network || 'testnet',
       rpcUrl: stellar.manifest?.rpcUrl || null,

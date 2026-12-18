@@ -11,7 +11,7 @@ import {
   parseCanonicalGitHubIssueUrl,
   parseCanonicalGitHubPrUrl,
 } from './github.js';
-import { computeLedgerSummary } from './server.js';
+import { buildRuntimeMeta, computeLedgerSummary } from './server.js';
 import { formatErrorMessage } from './stellar.js';
 import { LocalStore } from './store.js';
 import {
@@ -833,5 +833,17 @@ describe('5. Audit P0/P1 Regression Guards (EURC, Skipped CI, CI-First Catalog, 
     assert.equal(rep.outcome, 'FAILED');
     assert.equal(rep.promptInjectionDetected, true);
     assert.equal(rep.score, 0);
+  });
+
+  it('computes non-negative uptimeSecs and apiVersion in buildRuntimeMeta', () => {
+    const start = 1_760_000_000_000;
+    assert.deepEqual(buildRuntimeMeta(start, start + 42_900), {
+      apiVersion: '1.0.0',
+      uptimeSecs: 42,
+    });
+    assert.deepEqual(buildRuntimeMeta(start, start - 5_000), {
+      apiVersion: '1.0.0',
+      uptimeSecs: 0,
+    });
   });
 });
