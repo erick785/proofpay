@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import {
+  Account,
   Address,
   BASE_FEE,
   Contract,
@@ -220,10 +221,14 @@ export class StellarEscrowClient {
   private readonly keys: LocalKeys | null;
   private readonly signerQueues = new Map<string, Promise<unknown>>();
 
-  constructor() {
-    this.server = new rpc.Server(RPC_URL);
-    this.manifest = loadManifest();
-    this.keys = loadLocalKeys();
+  constructor(opts?: {
+    server?: rpc.Server;
+    manifest?: DeploymentManifest | null;
+    keys?: LocalKeys | null;
+  }) {
+    this.server = opts?.server ?? new rpc.Server(RPC_URL);
+    this.manifest = opts && 'manifest' in opts ? opts.manifest ?? null : loadManifest();
+    this.keys = opts && 'keys' in opts ? opts.keys ?? null : loadLocalKeys();
   }
 
   get contractId(): string {
@@ -317,7 +322,10 @@ export class StellarEscrowClient {
     const sourcePub = this.manifest!.accounts.sponsor.publicKey;
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
-        const source = await this.server.getAccount(sourcePub);
+        // Read-only Soroban simulations do not need an on-chain sequence number lookup;
+        // using a synthetic Account(pubkey, "0") avoids unnecessary getAccount RPC round-trips
+        // and prevents transient/unfunded "Account not found" errors on view queries.
+        const source = new Account(sourcePub, '0');
         const tx = new TransactionBuilder(source, {
           fee: BASE_FEE,
           networkPassphrase: NETWORK_PASSPHRASE,

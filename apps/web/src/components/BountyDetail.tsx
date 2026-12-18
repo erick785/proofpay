@@ -942,35 +942,24 @@ export const BountyDetail: React.FC<BountyDetailProps> = ({
 
       {isSettled && (
         <div
-          className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-2.5 text-xs backdrop-blur-md ${
+          className={`flex flex-wrap items-center gap-2 rounded-xl border px-4 py-2.5 text-xs backdrop-blur-md ${
             bounty.status === 'Released'
               ? 'border-emerald-400/30 bg-emerald-500/10 text-emerald-100'
               : 'border-white/10 bg-white/[0.04] text-slate-200'
           }`}
         >
-          <div className="flex items-center gap-2">
-            {bounty.status === 'Released' ? (
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-300" />
-            ) : (
-              <RotateCcw className="h-4 w-4 shrink-0 text-slate-400" />
-            )}
-            <span>
-              <strong className="text-white">Settled On-Chain ({bounty.status}):</strong>{' '}
-              {bounty.status === 'Released'
-                ? `${bounty.amountDisplay} ${bounty.tokenSymbol} transferred to Contributor Bob.`
-                : `${bounty.amountDisplay} ${bounty.tokenSymbol} returned to Maintainer Alice.`}
-              {bounty.resolutionNote ? ` · Arbiter: ${bounty.resolutionNote}` : ''}
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setRightTab(rightTab === 'proof' ? 'diff' : 'proof')}
-            className={`shrink-0 font-semibold underline-offset-2 hover:underline ${
-              bounty.status === 'Released' ? 'text-emerald-300' : 'text-sky-300'
-            }`}
-          >
-            {rightTab === 'proof' ? 'View Code Diff →' : 'Inspect On-Chain Proof →'}
-          </button>
+          {bounty.status === 'Released' ? (
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-300" />
+          ) : (
+            <RotateCcw className="h-4 w-4 shrink-0 text-slate-400" />
+          )}
+          <span>
+            <strong className="text-white">Settled On-Chain ({bounty.status}):</strong>{' '}
+            {bounty.status === 'Released'
+              ? `${bounty.amountDisplay} ${bounty.tokenSymbol} transferred to Contributor Bob.`
+              : `${bounty.amountDisplay} ${bounty.tokenSymbol} returned to Maintainer Alice.`}
+            {bounty.resolutionNote ? ` · Arbiter: ${bounty.resolutionNote}` : ''}
+          </span>
         </div>
       )}
 

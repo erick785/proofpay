@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, it } from 'node:test';
+import { nativeToScVal, type rpc } from '@stellar/stellar-sdk';
+import type { DeploymentManifest } from './config.js';
 import {
   DEMO_PR_PRESETS,
   PullRequestSnapshot,
@@ -12,7 +14,7 @@ import {
   parseCanonicalGitHubPrUrl,
 } from './github.js';
 import { computeLedgerSummary } from './server.js';
-import { formatErrorMessage } from './stellar.js';
+import { StellarEscrowClient, formatErrorMessage } from './stellar.js';
 import { LocalStore } from './store.js';
 import {
   VerificationReport,
@@ -1022,5 +1024,54 @@ describe('5. Audit P0/P1 Regression Guards (EURC, Skipped CI, CI-First Catalog, 
     assert.equal(llmCalled, false);
     assert.equal(heldRep.outcome, 'NEEDS_REVIEW');
     assert.equal(heldRep.passed, false);
+  });
+
+  it('readView simulates read-only contract calls with synthetic Account(pubkey, "0") without calling getAccount()', async () => {
+    let getAccountCalls = 0;
+    let simulateCalls = 0;
+    let capturedSourceAccount = '';
+    let capturedSequence = '';
+
+    const mockServer = {
+      getAccount: async () => {
+        getAccountCalls += 1;
+        throw new Error('Account not found: getAccount must not be called for read-only simulation');
+      },
+      simulateTransaction: async (tx: { source: string; sequence: string }) => {
+        simulateCalls += 1;
+        capturedSourceAccount = tx.source;
+        capturedSequence = tx.sequence;
+        return {
+          id: 'sim-1',
+          latestLedger: 100,
+          result: {
+            retval: nativeToScVal(2, { type: 'u64' }),
+            auth: [],
+          },
+        };
+      },
+    } as unknown as rpc.Server;
+
+    const fakeManifest = {
+      contractId: 'CB3KEROZOX75BC3OW5TGPST26JTI7NGYR63KMUH6VNZO2UCDOJWLAACV',
+      accounts: {
+        sponsor: {
+          publicKey: 'GDHV64FF2WEXCWSG77LODBOVLLFGWPMH6ADLGI352D2VIXEQERMAB4F3',
+        },
+      },
+    } as unknown as DeploymentManifest;
+
+    const client = new StellarEscrowClient({
+      server: mockServer,
+      manifest: fakeManifest,
+      keys: null,
+    });
+
+    const count = await client.readView('get_bounty_count');
+    assert.equal(count, 2n);
+    assert.equal(getAccountCalls, 0);
+    assert.equal(simulateCalls, 1);
+    assert.equal(capturedSourceAccount, 'GDHV64FF2WEXCWSG77LODBOVLLFGWPMH6ADLGI352D2VIXEQERMAB4F3');
+    assert.equal(capturedSequence, '1');
   });
 });
